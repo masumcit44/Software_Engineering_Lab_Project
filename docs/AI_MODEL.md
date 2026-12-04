@@ -1,0 +1,108 @@
+# AI Model — AgroLeaf AI
+
+**Owner:** Md. Masum Akondha (AI/ML developer)
+**Files:** `app/src/main/assets/model/agroleaf.onnx` · `ModelConfig.kt` · `LeafClassifier.kt` (Day 2) · `model_tools/check_model.py`
+
+---
+
+## 1. What the model is
+- One ONNX file, `agroleaf.onnx` (16.6 MB), made by our team in the **CoU AI Hackathon**.
+- **Trained from scratch** (no pretrained weights) on about 8,900 rice-leaf photos from Bangladeshi datasets (RiceLeafDiseaseBD v3, BanglaRiceLeaf, RiceLeafBD).
+- Inside it are **two disease networks blended together** (MobileNetV3-Large and RegNetY-400MF) plus a **small "not rice" gate** network that says when a photo is not a rice leaf.
+- Score on the hackathon's internal test set (1,901 photos): **macro-F1 ≈ 0.89**.
+- It runs **on the phone with ONNX Runtime**, so it needs **no internet**.
+
+> বাংলা নোট: ONNX হলো model সেভ করার একটা সাধারণ format। PyTorch-এ train করা model ONNX-এ export করলে Android, web বা Python যেকোনো জায়গায় চালানো যায়।
+
+## 2. Input: what we give the model
+| Item | Value |
+|---|---|
+| Input name | `input` |
+| Shape | `[1, 3, 224, 224]`: 1 photo, 3 colours, 224 × 224 pixels |
+| Order | **NCHW**: first all red values, then all green, then all blue |
+| Type | float32 |
+
+**Preparing a photo (same steps in Python and in Kotlin):**
+1. Resize the photo to **224 × 224**.
+2. Divide each pixel by **255**, so values go from 0..255 to 0..1.
+3. Normalise: `(value − mean) / std` with mean `[0.485, 0.456, 0.406]` and std `[0.229, 0.224, 0.225]` (red, green, blue). These are the values used during training.
+4. Put the numbers in NCHW order.
+
+> The hackathon app resized to 256 and cropped the centre to 224. We use a plain 224 × 224 resize because it is simpler, and it gives almost the same answers (checked on our test photos).
+
+## 3. Output: what the model gives back
+- Output name `logits`: **7 numbers**, one per class.
+- We apply **softmax** to turn them into probabilities that add up to 1 (100%).
+- Class order (never change it unless the model changes):
+
+| Index | Class id | বাংলা |
+|---|---|---|
+| 0 | healthy | সুস্থ ধানগাছ |
+| 1 | blast | ব্লাস্ট রোগ |
+| 2 | brown_spot | বাদামি দাগ রোগ |
+| 3 | leaf_smut | পাতার স্মাট |
+| 4 | tungro | টুংরো রোগ |
+| 5 | sheath_blight | খোলপোড়া রোগ |
+| 6 | not_rice | ধানপাতা নয় |
+
+The class ids are the same as the `id` values in `assets/diseases.json`.
+
+## 4. Decision rule: what the app shows
+```
+p = softmax(logits)
+if p[not_rice] >= 0.9471            -> "এটি ধানপাতা নয়"            (NOT_RICE)
+else best = highest of the 6 rice classes
+     if p[best] < 0.57              -> "আমি নিশ্চিত নই, আরও পরিষ্কার ছবি দিন"   (NOT_SURE)
+     else                           -> show disease best with p[best] as %   (DISEASE)
+```
+**Why 0.57 and not 80%?** The proposal said "for example 80%". In the hackathon we chose the limit on **validation data**: 0.57 is the largest limit where the photos we reject are mostly wrong answers anyway, while rejecting at most about 5% of photos. A higher limit would reject many correct answers. **Why 0.9471 for not_rice?** It was also chosen on validation data, so that almost no real rice photo (0.05%) is wrongly called "not rice".
+
+## 5. Expected answers (from `model_tools/check_model.py`)
+Run: `cd model_tools` → `python check_model.py`
+
+| Photo | Decision | Best class | Probability | not_rice |
+|---|---|---|---|---|
+| blast.jpg | DISEASE | blast | 0.980 | 0.000 |
+| brown_spot.jpg | DISEASE | **tungro** ✗ | 0.967 | 0.000 |
+| healthy.jpg | DISEASE | healthy | 0.981 | 0.000 |
+| leaf_smut.jpg | NOT_SURE | tungro | 0.531 | 0.000 |
+| not_rice_noise.jpg | NOT_SURE | blast | 0.122 | 0.753 |
+| sheath_blight.jpg | DISEASE | sheath_blight | 0.974 | 0.000 |
+| tungro.jpg | DISEASE | tungro | 0.978 | 0.000 |
+
+- **The Android app must give the same decision and best class** for the same photos, with probabilities within a few %. That is how we know the Kotlin code is correct.
+  (Android resizes photos a little differently from Python, so small differences are normal. `LeafClassifier` halves big photos step by step before the final resize, which keeps the numbers close. Simulated on the test photos, brown_spot.jpg gave 0.952 against 0.967 in Python.)
+- `brown_spot.jpg` is predicted as tungro. **No model is perfect.** In the hackathon test, Brown Spot was the class most often confused with Blast and Tungro.
+- `leaf_smut.jpg` gives "Not Sure". This shows the safety rule working: a low-confidence answer is not shown as a result.
+
+## 6. How to replace the model (e.g. Masum's own from-scratch model)
+1. Train the new model. **Export it to ONNX** with:
+   - input name `input`, shape `[1, 3, 224, 224]` (or another size; see step 3)
+   - output name `logits`. Raw scores or log-probabilities both work, because we apply softmax.
+   PyTorch example: `torch.onnx.export(model, torch.randn(1,3,224,224), "my_model.onnx", input_names=["input"], output_names=["logits"])`
+2. Copy the file to `app/src/main/assets/model/`.
+3. Edit **only `ModelConfig.kt`**:
+   - `MODEL_FILE` → the new file name
+   - `CLASSES` → the new model's class order (ids must exist in `diseases.json`)
+   - `MEAN` / `STD` / `INPUT_SIZE` → what the new model was trained with
+   - `NOT_RICE_INDEX` → `-1` if the new model has no not_rice class
+   - `NOT_SURE_THRESHOLD` → choose it on validation data
+4. Change the same values at the top of `model_tools/check_model.py`, run it, and write down the new expected answers.
+5. Run the app on the phone with the same photos and compare. Same numbers → done.
+
+## 7. How to change (quick examples for the teacher)
+| Change | Where | Edit |
+|---|---|---|
+| Not-Sure limit 57% → 70% | `ModelConfig.kt` | `NOT_SURE_THRESHOLD = 0.70f` |
+| Turn off the "not rice" check | `ModelConfig.kt` | `NOT_RICE_INDEX = -1` |
+| Use another model file | `ModelConfig.kt` | `MODEL_FILE = "model/new.onnx"` |
+| Model trained on 256 × 256 photos | `ModelConfig.kt` | `INPUT_SIZE = 256` |
+
+Always run `check_model.py` with the same change and compare it with the phone.
+
+## 8. Limits (honest)
+- Weaker on **detached leaves photographed on white paper** (the external BD5 test set scored about 0.37 macro-F1), because the training photos were field photos.
+- Weaker on **photos of a screen** (macro-F1 about 0.65).
+- **Leaf Smut** is the weakest class (recall ≈ 0.78), and is often confused with Brown Spot.
+- About 1 in 4 photos of **other crops' leaves** still passes the "not rice" gate.
+The "Not Sure" rule is our safety net for these cases.
