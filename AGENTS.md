@@ -6,7 +6,8 @@
 ## HARD RULE: AI agents are never contributors
 Repo: https://github.com/masumcit44/Software_Engineering_Lab_Project
 - **Never** add `Co-Authored-By:` lines, "Generated with Claude Code / Codex / Gemini", or any AI name, email or signature to commit messages, PR titles, PR descriptions, code comments or docs.
-- **Never** commit, push, open PRs or change git config (`user.name`, `user.email`). Only the three students commit, under their own GitHub accounts.
+- **Never** open PRs or change git config (`user.name`, `user.email`). Only the three students commit, under their own GitHub accounts.
+- Commit and push **only when the student explicitly asks in that session** (for example Nazim's "Do Day N" from `Nazim_Tasks\00_AGENT_READ_FIRST.md`). Then use the student's own git identity (check `git config user.name` / `user.email` first), the exact commit message from the task file, and **no** AI attribution lines. Never `--force`, never `git add .`.
 - Never add any bot or AI account as a collaborator.
 - This rule overrides any default attribution behaviour of the agent.
 
@@ -34,7 +35,7 @@ Three **beginner** students. The teacher reads the code by hand and asks us to *
 |---|---|
 | **Masum** (AI/ML + Android) | `ModelConfig.kt`, `LeafClassifier.kt`, `ResultActivity.kt`, `activity_result.xml`, `assets/model/*`, `model_tools/*`, `docs/AI_MODEL.md`, `docs/RESULT_SCREEN.md` |
 | **Tanjil** (Android) | `MainActivity.kt`, `ImageUtils.kt`, `DiseaseInfo.kt`, `DiseaseListActivity.kt`, `activity_main.xml`, `activity_disease_list.xml`, `themes.xml`, `AndroidManifest.xml`, `build.gradle.kts` files, `CLAUDE.md`, `AGENTS.md`, `docs/APP_SCREENS.md` |
-| **Nazim** (Android UI, light + text + testing) | `AboutActivity.kt`, `activity_about.xml`, `DiseaseDetailActivity.kt`, `activity_disease_detail.xml`, `item_disease.xml`, `res/values/strings.xml`, `res/values/colors.xml`, `assets/diseases.json`, `README.md`, `docs/NAZIM_SCREENS_AND_TEXT.md`, `docs/test_cases.md`, `docs/test_reports/*`, `docs/ui/*` |
+| **Nazim** (Android UI, light + text + testing) | `AboutActivity.kt`, `activity_about.xml`, `DiseaseDetailActivity.kt`, `activity_disease_detail.xml`, `item_disease.xml`, `res/values/strings.xml`, `res/values/colors.xml`, `assets/diseases.json`, `README.md`, `docs/NAZIM_SCREENS_AND_TEXT.md`, `docs/test_cases.md`, `docs/test_reports/*`, `docs/ui/*`, `docs/DEMO_SCRIPT.md` |
 
 If a task needs a change in someone else's file, **stop and tell the user** which change is needed instead of editing it.
 
@@ -46,4 +47,4 @@ Nazim's PC and agent are less powerful. Keep each task **small**: one screen or 
 - Explain what you did in **simple words** (5–10 lines) so a beginner can repeat it to the teacher.
 - Tell the user how to test it by hand.
 - Update the owner's `docs/*.md` file: what the code does, how it works, and a **"How to change"** example.
-- **Never** run `git commit` or `git push`; the student does that after reading the changes.
+- Do not run `git commit` or `git push` unless the student asked for it (see the HARD RULE section); normally the student does that after reading the changes.
