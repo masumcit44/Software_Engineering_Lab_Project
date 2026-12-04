@@ -1,3 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AgroLeafAI</string>
+    <!-- App name (under the app icon) -->
+    <string name="app_name">AgroLeaf AI</string>
+
+    <!-- Home screen -->
+    <string name="home_subtitle">ধানপাতার রোগ শনাক্ত করুন</string>
+    <string name="btn_take_photo">📷 ছবি তুলুন</string>
+    <string name="btn_upload_photo">🖼 গ্যালারি থেকে ছবি দিন</string>
+    <string name="btn_disease_info">📖 রোগের তথ্য</string>
+    <string name="btn_about">ℹ️ অ্যাপ সম্পর্কে</string>
+
+    <!-- Short messages (Toast) -->
+    <string name="msg_coming_soon">শীঘ্রই আসছে</string>
+    <string name="msg_no_photo">ছবি পাওয়া যায়নি</string>
+    <string name="msg_checking">ছবি পরীক্ষা করা হচ্ছে…</string>
+
+    <!-- Result screen -->
+    <string name="result_title">ফলাফল</string>
+    <string name="label_confidence">নিশ্চয়তা</string>
+    <string name="label_symptoms">লক্ষণ</string>
+    <string name="label_prevention">করণীয়</string>
+    <string name="label_call_expert">আরও পরামর্শের জন্য কৃষি কল সেন্টার ১৬১২৩ নম্বরে ফোন করুন</string>
+    <string name="msg_not_sure">আমি নিশ্চিত নই। আরও পরিষ্কার ছবি দিন।</string>
+    <string name="msg_not_rice">এটি ধানপাতা নয়। ধানপাতার ছবি দিন।</string>
+    <string name="btn_scan_again">🔄 আবার স্ক্যান করুন</string>
+
+    <!-- Disease information screens -->
+    <string name="disease_list_title">রোগের তথ্য</string>
+    <string name="label_summary">সংক্ষেপে</string>
+    <string name="msg_no_info">তথ্য পাওয়া যায়নি</string>
+
+    <!-- About screen -->
+    <string name="about_title">অ্যাপ সম্পর্কে</string>
+    <string name="about_app">AgroLeaf AI ধানপাতার ছবি দেখে সম্ভাব্য রোগ শনাক্ত করে এবং সহজ বাংলায় লক্ষণ ও করণীয় দেখায়। ইন্টারনেট ছাড়াই কাজ করে।</string>
+    <string name="about_model">AI মডেল: আমাদের নিজেদের বানানো (scratch থেকে train করা) মডেল, CoU AI Hackathon-এ তৈরি। ৬ ধরনের ধানপাতা চেনে।</string>
+    <string name="about_team">টিম: Md. Masum Akondha (241400049) · Md. Nazim Uddin (241400056) · Tanjil Alam Shaiket (24140038)\nSoftware Engineering Lab, Eastern University</string>
+    <string name="about_disclaimer">সতর্কতা: এটি একটি সহায়ক টুল। নিশ্চিত হতে কৃষি কর্মকর্তার পরামর্শ নিন।</string>
 </resources>

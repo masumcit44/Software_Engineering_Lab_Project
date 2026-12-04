@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporary (the template purple/teal colours are removed). Nazim replaces this file with the app colours. -->
 <resources>
+    <!-- Main green (buttons) -->
+    <color name="agro_green">#2E7D32</color>
+    <!-- Dark green (titles) -->
+    <color name="agro_green_dark">#1B5E20</color>
+    <!-- Very light green (screen background) -->
+    <color name="agro_light">#E8F5E9</color>
+    <!-- Orange ("Not Sure" message) -->
+    <color name="agro_warning">#E65100</color>
+    <!-- Normal text -->
+    <color name="agro_text">#212121</color>
+    <!-- Kept from the Android template -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
