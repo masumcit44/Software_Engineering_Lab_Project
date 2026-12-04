@@ -1,15 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder (Tanjil's stub). Nazim replaces this layout. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- About screen: what the app does, the AI model, the team, and a warning -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/agro_light">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="AboutActivity"
-        android:textSize="18sp" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</LinearLayout>
+        <!-- Title "অ্যাপ সম্পর্কে" -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/about_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <!-- What the app does -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/about_app"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- About the AI model -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/about_model"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- Team names and IDs -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/about_team"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- Warning in orange -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/about_disclaimer"
+            android:textSize="15sp"
+            android:textColor="@color/agro_warning" />
+
+    </LinearLayout>
+</ScrollView>
