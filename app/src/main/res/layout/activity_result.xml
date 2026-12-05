@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder (Tanjil's stub). Masum replaces this layout. -->
+<!-- DAY 2 VERSION: photo + one line of text (model self-test) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/agro_light">
 
+    <!-- The leaf photo -->
+    <ImageView
+        android:id="@+id/imgLeaf"
+        android:layout_width="match_parent"
+        android:layout_height="240dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/result_title" />
+
+    <!-- Model answer, e.g. "blast  98.0%" -->
     <TextView
+        android:id="@+id/tvStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ResultActivity"
-        android:textSize="18sp" />
+        android:layout_marginTop="16dp"
+        android:text="@string/msg_checking"
+        android:textSize="20sp"
+        android:textColor="@color/agro_text" />
 
 </LinearLayout>
