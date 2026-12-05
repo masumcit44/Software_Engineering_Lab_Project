@@ -41,3 +41,29 @@
 | Bigger title | `android:textSize="28sp"` on the title |
 | Add a new paragraph | Add a `TextView` with a new string from `strings.xml` |
 | Remove the warning | Delete the last `TextView` |
+
+## 4. Disease content (`assets/diseases.json`)
+- Comes from our CoU AI Hackathon project. Sources: BRRI, DAE, IRRI (listed inside each entry under `sources`). **No chemical doses.**
+- A list of 8 entries: the 6 model classes (`healthy, blast, brown_spot, leaf_smut, tungro, sheath_blight`) plus `not_rice` and `not_sure` (message text only; the Disease List skips them).
+- **The `id` values must be exactly the model class ids** in Masum's `ModelConfig.CLASSES`.
+- Fields the app uses (read by Tanjil's `DiseaseInfo.kt`):
+
+| Field | Example |
+|---|---|
+| `id` | `"blast"` |
+| `name.bn` / `name.en` | `"ব্লাস্ট রোগ"` / `"Rice Blast"` |
+| `summary.bn` | one-sentence description |
+| `symptoms[].bn` | list of symptoms |
+| `prevention[].bn` | list of what to do |
+| `whenToCallExpert.bn` | when to call 16123 |
+
+**How to change**
+| Request | Edit |
+|---|---|
+| Fix a Bangla word | Change the text inside the quotes |
+| Add a symptom | In that disease's `symptoms` list, add `{ "bn": "...", "en": "..." }` with a comma before it |
+| Check the file is still valid | `python -m json.tool app/src/main/assets/diseases.json` (no error = valid), or look for red marks in VS Code / Android Studio |
+
+## 5. List card (`item_disease.xml`)
+One white card per disease in Tanjil's Disease List: `tvNameBn` (20sp, bold, dark green) and `tvNameEn` (15sp). Tanjil's code makes one card per disease in a `for` loop and fills these two ids.
+**How to change:** card colour → `android:background`; space between cards → `layout_marginTop`; text sizes → `textSize`.
