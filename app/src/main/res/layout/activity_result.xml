@@ -1,28 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- DAY 2 VERSION: photo + one line of text (model self-test) -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Result screen: photo, answer, confidence, symptoms, prevention, expert note, scan-again button -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
     android:background="@color/agro_light">
 
-    <!-- The leaf photo -->
-    <ImageView
-        android:id="@+id/imgLeaf"
-        android:layout_width="match_parent"
-        android:layout_height="240dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="@string/result_title" />
-
-    <!-- Model answer, e.g. "blast  98.0%" -->
-    <TextView
-        android:id="@+id/tvStatus"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/msg_checking"
-        android:textSize="20sp"
-        android:textColor="@color/agro_text" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</LinearLayout>
+        <!-- Screen title "ফলাফল" -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/result_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <!-- The leaf photo -->
+        <ImageView
+            android:id="@+id/imgLeaf"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:layout_marginTop="12dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/result_title" />
+
+        <!-- "Checking..." first; later the Not Sure / Not Rice message -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/msg_checking"
+            android:textSize="20sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- Disease name (Bangla + English) -->
+        <TextView
+            android:id="@+id/tvDiseaseName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark"
+            android:visibility="gone" />
+
+        <!-- "নিশ্চয়তা: 98%" -->
+        <TextView
+            android:id="@+id/tvConfidence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="18sp"
+            android:textColor="@color/agro_text"
+            android:visibility="gone" />
+
+        <!-- Symptoms, prevention and the expert note (filled on Day 4) -->
+        <LinearLayout
+            android:id="@+id/groupDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/label_symptoms"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/agro_green_dark" />
+
+            <TextView
+                android:id="@+id/tvSymptoms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="17sp"
+                android:textColor="@color/agro_text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/label_prevention"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/agro_green_dark" />
+
+            <TextView
+                android:id="@+id/tvPrevention"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="17sp"
+                android:textColor="@color/agro_text" />
+
+            <TextView
+                android:id="@+id/tvExpert"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/label_call_expert"
+                android:textSize="16sp"
+                android:textColor="@color/agro_warning" />
+        </LinearLayout>
+
+        <!-- Back to Home to scan another photo -->
+        <Button
+            android:id="@+id/btnScanAgain"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_scan_again"
+            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/agro_green" />
+
+    </LinearLayout>
+</ScrollView>

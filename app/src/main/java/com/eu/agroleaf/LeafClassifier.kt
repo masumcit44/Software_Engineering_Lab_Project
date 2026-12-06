@@ -8,8 +8,14 @@ import android.graphics.Bitmap
 import java.nio.FloatBuffer
 import kotlin.math.exp
 
+// The three kinds of answer the app can show
+enum class ResultType { DISEASE, NOT_SURE, NOT_RICE }
+
+// The final answer: what kind, which class id (e.g. "blast") and how sure (0.0 - 1.0)
+data class Prediction(val type: ResultType, val classId: String, val confidence: Float)
+
 // Runs our AI model (an ONNX file) on the phone.
-// All settings (file name, size, mean/std, classes) come from ModelConfig.kt.
+// All settings (file name, size, mean/std, classes, thresholds) come from ModelConfig.kt.
 class LeafClassifier(context: Context) {
 
     private val env = OrtEnvironment.getEnvironment()   // ONNX Runtime engine
@@ -78,6 +84,32 @@ class LeafClassifier(context: Context) {
         }
         for (i in exps.indices) exps[i] = exps[i] / sum
         return exps
+    }
+
+    // Our decision rule: NOT_RICE, NOT_SURE or DISEASE (see docs/AI_MODEL.md, section 4)
+    fun predict(bitmap: Bitmap): Prediction {
+        val probs = getProbabilities(bitmap)
+        val notRice = ModelConfig.NOT_RICE_INDEX
+
+        // Rule 1: very likely not a rice leaf
+        if (notRice >= 0 && probs[notRice] >= ModelConfig.NOT_RICE_THRESHOLD) {
+            return Prediction(ResultType.NOT_RICE, "not_rice", probs[notRice])
+        }
+
+        // Find the best rice class (skip not_rice)
+        var best = -1
+        for (i in probs.indices) {
+            if (i == notRice) continue
+            if (best == -1 || probs[i] > probs[best]) best = i
+        }
+        val classId = ModelConfig.CLASSES[best]
+
+        // Rule 2: the model is not sure enough
+        if (probs[best] < ModelConfig.NOT_SURE_THRESHOLD) {
+            return Prediction(ResultType.NOT_SURE, classId, probs[best])
+        }
+        // Rule 3: show the disease (or "healthy")
+        return Prediction(ResultType.DISEASE, classId, probs[best])
     }
 
     // Free the model's memory when the screen is finished with it
