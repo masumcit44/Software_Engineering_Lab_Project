@@ -1,15 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder (Tanjil's stub). Nazim replaces this layout. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Disease Detail screen: name, summary, symptoms, prevention, when to call an expert -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/agro_light">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="DiseaseDetailActivity"
-        android:textSize="18sp" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-</LinearLayout>
+        <!-- Bangla name (big) -->
+        <TextView
+            android:id="@+id/tvNameBn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <!-- English name (small) -->
+        <TextView
+            android:id="@+id/tvNameEn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- "সংক্ষেপে" + summary -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_summary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <TextView
+            android:id="@+id/tvSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- "লক্ষণ" + symptoms list -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_symptoms"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <TextView
+            android:id="@+id/tvSymptoms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- "করণীয়" + prevention list -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/label_prevention"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <TextView
+            android:id="@+id/tvPrevention"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="17sp"
+            android:textColor="@color/agro_text" />
+
+        <!-- When to call an expert (orange) -->
+        <TextView
+            android:id="@+id/tvExpert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textSize="16sp"
+            android:textColor="@color/agro_warning" />
+
+    </LinearLayout>
+</ScrollView>
