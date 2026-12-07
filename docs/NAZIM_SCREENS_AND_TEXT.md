@@ -67,3 +67,21 @@
 ## 5. List card (`item_disease.xml`)
 One white card per disease in Tanjil's Disease List: `tvNameBn` (20sp, bold, dark green) and `tvNameEn` (15sp). Tanjil's code makes one card per disease in a `for` loop and fills these two ids.
 **How to change:** card colour → `android:background`; space between cards → `layout_marginTop`; text sizes → `textSize`.
+
+## 6. Disease Detail screen (`DiseaseDetailActivity` + `activity_disease_detail.xml`)
+**How it works**
+1. Tanjil's Disease List opens it with an `Intent` and `putExtra(DiseaseDetailActivity.EXTRA_DISEASE_ID, "blast")`.
+2. `onCreate` reads the id: `intent.getStringExtra(EXTRA_DISEASE_ID)`.
+3. `DiseaseInfo.getById(this, id)` (Tanjil's code) reads that disease from `diseases.json`.
+4. No disease found → Toast `msg_no_info` → `finish()` (back to the list).
+5. Otherwise each `TextView` gets its text; symptoms and prevention go through `bulletList()`, which adds "• " in front of each line using a `StringBuilder`.
+
+**Why `companion object`?** `EXTRA_DISEASE_ID` belongs to the class, not to one screen, so the list can use `DiseaseDetailActivity.EXTRA_DISEASE_ID` without opening the screen first.
+
+**How to change**
+| Request | Edit |
+|---|---|
+| Hide the English name | `activity_disease_detail.xml`: `android:visibility="gone"` on `tvNameEn` |
+| Use "-" instead of "•" | `bulletList`: `append("- ")` |
+| Bigger symptoms text | `textSize` on `tvSymptoms` |
+| Add the English summary | Needs a new field in Tanjil's `Disease` class (ask Tanjil) |
