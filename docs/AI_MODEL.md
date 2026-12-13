@@ -106,3 +106,31 @@ Always run `check_model.py` with the same change and compare it with the phone.
 - **Leaf Smut** is the weakest class (recall ≈ 0.78), and is often confused with Brown Spot.
 - About 1 in 4 photos of **other crops' leaves** still passes the "not rice" gate.
 The "Not Sure" rule is our safety net for these cases.
+
+## 9. Robustness test: what happens with "bad" phone photos
+Run: `cd model_tools` → `python robustness_check.py`
+The script changes each test photo the way real phone photos are often "bad" and runs the model again. The file name is the true class (`not_rice_noise.jpg` is not a leaf).
+
+**Results on the 6 rice photos** (✓ right disease · ✗ wrong disease shown · ? "Not Sure"):
+
+| Change | What it imitates | ✓ | ✗ | ? |
+|---|---|---|---|---|
+| original | — | 4 | 1 | 1 |
+| rotated 90° | phone held sideways | 4 | 1 | 1 |
+| dark (50% light) | evening / shade | 3 | **1** | 2 |
+| bright (160% light) | strong sunlight | 4 | 1 | 1 |
+| blurry | shaky hand | 4 | 1 | 1 |
+| small (1/8 size, scaled up) | tiny photo | 4 | 2 | 0 |
+| low-quality JPEG (q=15) | sent over a chat app | 4 | 1 | 1 |
+| zoom in (middle 60%) | close-up of the leaf | **5** | 1 | 0 |
+
+The noise photo (not a leaf) was **never** shown as a disease: "Not Sure" 7 times, and "Not Rice" once (dark).
+
+**What we learn:**
+- **Blur, small size and JPEG compression barely change the answer.** Chat-app photos and slightly shaky photos are fine.
+- **Light matters most.** A dark `blast.jpg` was called *brown spot* with 89% confidence: a wrong answer with high confidence. A dark `sheath_blight.jpg` became "Not Sure". → Ask users to take photos **in daylight**.
+- **Rotation changes answers** (`healthy.jpg` turned 90° → "Not Sure"; `leaf_smut.jpg` → brown spot 81%). The model learned mostly upright leaves. → The app must turn sideways phone photos the right way up before the model sees them (Tanjil's `ImageUtils` EXIF rotation fix).
+- **Zooming in on the leaf helps** (`brown_spot.jpg` became correct, 71%). → Ask users to **fill the frame with the leaf**.
+- 7 photos is a very small test. These are signs, not proof; the phone test with 20+ real photos (Day 5) checks them.
+
+**How to change:** add a new change to the `CHANGES` list in `robustness_check.py` (for example `ImageEnhance.Contrast(img).enhance(0.5)` for a washed-out photo) and run the script again.
