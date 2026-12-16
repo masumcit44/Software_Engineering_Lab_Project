@@ -11,17 +11,10 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image
 
-# ---- Model settings (the same values as ModelConfig.kt in the Android app) ----
-MODEL_FILE = "../app/src/main/assets/model/agroleaf.onnx"
+# ---- Model settings: all in model_config.py (same values as ModelConfig.kt) ----
+from model_config import (MODEL_FILE, INPUT_SIZE, MEAN, STD, CLASSES,
+                          NOT_RICE_INDEX, NOT_SURE_THRESHOLD, NOT_RICE_THRESHOLD)
 IMAGE_FOLDER = "test_images"
-INPUT_SIZE = 224
-MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)   # red, green, blue
-STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-CLASSES = ["healthy", "blast", "brown_spot", "leaf_smut",
-           "tungro", "sheath_blight", "not_rice"]
-NOT_RICE_INDEX = 6
-NOT_SURE_THRESHOLD = 0.57     # best rice class below this -> NOT_SURE
-NOT_RICE_THRESHOLD = 0.9471   # not_rice at/above this -> NOT_RICE
 
 # ---- 1. Load the model once ----
 session = ort.InferenceSession(MODEL_FILE)

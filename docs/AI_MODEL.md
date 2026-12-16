@@ -87,7 +87,8 @@ Run: `cd model_tools` → `python check_model.py`
    - `MEAN` / `STD` / `INPUT_SIZE` → what the new model was trained with
    - `NOT_RICE_INDEX` → `-1` if the new model has no not_rice class
    - `NOT_SURE_THRESHOLD` → choose it on validation data
-4. Change the same values at the top of `model_tools/check_model.py`, run it, and write down the new expected answers.
+4. Change the same values in `model_tools/model_config.py` (the laptop scripts read their settings only from there).
+   Run `python config_match.py`: it must print **All settings match**. Then run `python check_model.py` and write down the new expected answers.
 5. Run the app on the phone with the same photos and compare. Same numbers → done.
 
 ## 7. How to change (quick examples for the teacher)
@@ -134,3 +135,36 @@ The noise photo (not a leaf) was **never** shown as a disease: "Not Sure" 7 time
 - 7 photos is a very small test. These are signs, not proof; the phone test with 20+ real photos (Day 5) checks them.
 
 **How to change:** add a new change to the `CHANGES` list in `robustness_check.py` (for example `ImageEnhance.Contrast(img).enhance(0.5)` for a washed-out photo) and run the script again.
+
+## 10. Model-swap rehearsal (done on the laptop)
+Goal: prove that changing the model or its settings is safe and quick, before we swap in Masum's own from-scratch model.
+
+**What we set up**
+- `model_tools/model_config.py`: the laptop scripts' **only** settings file (model file, size, mean/std, classes, thresholds). `check_model.py` and `robustness_check.py` import from it.
+- `model_tools/config_match.py`: reads `ModelConfig.kt` and `model_config.py` and compares every setting. One wrong value = phone and laptop disagree, so it prints `DIFF` for that line.
+
+So a swap touches exactly **two settings files** (`ModelConfig.kt` + `model_config.py`) plus the `.onnx` file, and `config_match.py` proves they agree.
+
+**Rehearsal: change the "Not Sure" limit 0.57 → 0.70** (a likely teacher request)
+1. Changed only `model_config.py` → `config_match.py` printed `DIFF NOT_SURE_THRESHOLD app=[0.57] laptop=[0.7]`. ✔ The check catches a half-done change.
+2. `check_model.py`: no decision changed on the 7 photos (their best scores are either ≥ 0.967 or already below 0.57).
+3. `robustness_check.py` (56 changed photos): 3 answers became "Not Sure":
+
+   | Photo | At 0.57 | At 0.70 | Good or bad? |
+   |---|---|---|---|
+   | brown_spot, dark | brown spot 61% ✓ | Not Sure | lost a correct answer |
+   | tungro, rotated | tungro 64% ✓ | Not Sure | lost a correct answer |
+   | leaf_smut, small | tungro 60% ✗ | Not Sure | avoided a wrong answer |
+
+   The confident wrong answers (dark blast → brown spot 89%, rotated leaf smut → brown spot 81%) stay wrong at 0.70. A higher limit does not fix them; good light and upright photos do (section 9).
+4. Set it back to 0.57 → `config_match.py`: **All settings match**.
+
+**Decision:** keep `NOT_SURE_THRESHOLD = 0.57` (chosen on validation data). Raising it to 0.70 removed 2 correct answers for every 1 wrong answer it stopped.
+
+**Swap checklist (for the real swap)**
+1. Copy the new `.onnx` into `app/src/main/assets/model/`.
+2. Edit `ModelConfig.kt` and `model_tools/model_config.py` with the same values (section 6).
+3. `python config_match.py` → All settings match.
+4. `python check_model.py` → write the new expected answers into section 5.
+5. `python robustness_check.py` → compare with section 9.
+6. Phone: same photos → same decisions as the laptop.
