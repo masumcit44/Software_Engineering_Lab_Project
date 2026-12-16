@@ -2,8 +2,8 @@
 
 **Owner:** Md. Masum Akondha
 **Files:** `ResultActivity.kt` · `activity_result.xml` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
-**Features now:** F3 Detect · F5 Confidence % · F6 Not Sure / Not Rice
-**Coming next (needs Tanjil's `DiseaseInfo`):** F4 Bangla name · F7 Symptoms · F8 Prevention · F9 Bangla text
+**Features:** F3 Detect · F4 Bangla name · F5 Confidence % · F6 Not Sure / Not Rice · F7 Symptoms · F8 Prevention · F9 Bangla text
+**Disease text:** read from Nazim's `app/src/main/assets/diseases.json`
 
 ---
 
@@ -20,10 +20,13 @@
    |---|---|---|
    | `NOT_RICE` | Orange text `msg_not_rice` ("এটি ধানপাতা নয়") | `showMessage()` |
    | `NOT_SURE` | Orange text `msg_not_sure` ("আমি নিশ্চিত নই…"); no wrong answer is shown | `showMessage()` |
-   | `DISEASE` | Class id (e.g. `blast`) and "নিশ্চয়তা: 98%" | `showDisease()` |
+   | `DISEASE` | Bangla name + English name, "নিশ্চয়তা: 98%", symptoms and prevention | `showDisease()` |
 
-7. `showDisease()` hides `tvStatus` (`View.GONE`) and shows `tvDiseaseName` and `tvConfidence` (`View.VISIBLE`).
-   `(prediction.confidence * 100).roundToInt()` turns `0.873` into `87`.
+7. `showDisease()` hides `tvStatus` (`View.GONE`), then:
+   - `loadDisease(classId)` opens `assets/diseases.json`, walks the `JSONArray` and returns the entry whose `id` matches (e.g. `blast`) as a small `DiseaseText` (Bangla name, English name, Bangla symptoms, Bangla prevention).
+   - `tvDiseaseName` shows "ব্লাস্ট রোগ\n(Rice Blast)"-style text; `tvConfidence` shows the %: `(prediction.confidence * 100).roundToInt()` turns `0.873` into `87`.
+   - `bulletList()` uses a `StringBuilder` to turn each list into lines starting with "• ", fills `tvSymptoms` and `tvPrevention`, and makes `groupDetails` visible.
+   - If the file or the id is missing, `loadDisease` returns `null` (inside `try/catch`), so the screen still shows the class id and %, and never crashes.
 8. **আবার স্ক্যান করুন** (`btnScanAgain`) → `finish()` → back to Home.
 
 ## 2. Screen parts (`activity_result.xml`)
@@ -33,7 +36,7 @@
 | `tvStatus` | "checking…", later the orange Not Sure / Not Rice message | visible |
 | `tvDiseaseName` | disease name | `gone` |
 | `tvConfidence` | "নিশ্চয়তা: 98%" | `gone` |
-| `groupDetails` (`tvSymptoms`, `tvPrevention`, `tvExpert`) | symptoms, prevention, call-an-expert note | `gone` (filled in the next step) |
+| `groupDetails` (`tvSymptoms`, `tvPrevention`, `tvExpert`) | symptoms, prevention, call-an-expert note | `gone` (shown for a disease) |
 | `btnScanAgain` | back to Home | visible |
 
 ## 3. Inside `LeafClassifier`
@@ -57,11 +60,14 @@
 | Change the "Not Sure" limit (57% → 70%) | `ModelConfig.kt` | `NOT_SURE_THRESHOLD = 0.70f` |
 | Show "Not Sure" in red | `ResultActivity.showMessage` | use a red colour from Nazim's `colors.xml` |
 | Change any text | Nazim's `strings.xml` | e.g. `msg_not_sure` |
+| Change a disease's symptoms or prevention | Nazim's `assets/diseases.json` | edit the `bn` line in `symptoms` / `prevention` (no code change) |
+| Also show the causes | `ResultActivity.loadDisease` | read `item.optJSONArray("causes")` with `banglaList` and add a TextView |
+| Show English instead of Bangla | `ResultActivity.banglaList` | `getString("en")` instead of `getString("bn")` |
 
 ## 5. Test by hand
 | Photo | Expected now |
 |---|---|
-| `model_tools/test_images/blast.jpg` (copied to the phone) | `blast`, about 97–98% |
+| `model_tools/test_images/blast.jpg` (copied to the phone) | Bangla blast name, about 97–98%, symptoms and prevention as bullet lists |
 | `leaf_smut.jpg` | orange "আমি নিশ্চিত নই…" |
 | A photo of a wall or the sky | orange "আমি নিশ্চিত নই" or "এটি ধানপাতা নয়" |
 | Airplane mode on | works the same (the model is on the phone) |
