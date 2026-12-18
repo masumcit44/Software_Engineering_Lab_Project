@@ -29,4 +29,6 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.1")
     // Runs our AI model (agroleaf.onnx) on the phone
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
+    // Unit tests that run on the laptop (./gradlew testDebugUnitTest)
+    testImplementation("junit:junit:4.13.2")
 }

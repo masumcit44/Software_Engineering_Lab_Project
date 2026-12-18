@@ -88,32 +88,38 @@ class LeafClassifier(context: Context) {
 
     // Our decision rule: NOT_RICE, NOT_SURE or DISEASE (see docs/AI_MODEL.md, section 4)
     fun predict(bitmap: Bitmap): Prediction {
-        val probs = getProbabilities(bitmap)
-        val notRice = ModelConfig.NOT_RICE_INDEX
-
-        // Rule 1: very likely not a rice leaf
-        if (notRice >= 0 && probs[notRice] >= ModelConfig.NOT_RICE_THRESHOLD) {
-            return Prediction(ResultType.NOT_RICE, "not_rice", probs[notRice])
-        }
-
-        // Find the best rice class (skip not_rice)
-        var best = -1
-        for (i in probs.indices) {
-            if (i == notRice) continue
-            if (best == -1 || probs[i] > probs[best]) best = i
-        }
-        val classId = ModelConfig.CLASSES[best]
-
-        // Rule 2: the model is not sure enough
-        if (probs[best] < ModelConfig.NOT_SURE_THRESHOLD) {
-            return Prediction(ResultType.NOT_SURE, classId, probs[best])
-        }
-        // Rule 3: show the disease (or "healthy")
-        return Prediction(ResultType.DISEASE, classId, probs[best])
+        return decide(getProbabilities(bitmap))
     }
 
     // Free the model's memory when the screen is finished with it
     fun close() {
         session.close()
     }
+}
+
+// The decision rule on its own (no photo, no model), so it can be checked with
+// unit tests on the laptop (app/src/test/.../DecisionRuleTest.kt).
+// probs = one probability per class, in the same order as ModelConfig.CLASSES.
+fun decide(probs: FloatArray): Prediction {
+    val notRice = ModelConfig.NOT_RICE_INDEX
+
+    // Rule 1: very likely not a rice leaf
+    if (notRice >= 0 && probs[notRice] >= ModelConfig.NOT_RICE_THRESHOLD) {
+        return Prediction(ResultType.NOT_RICE, "not_rice", probs[notRice])
+    }
+
+    // Find the best rice class (skip not_rice)
+    var best = -1
+    for (i in probs.indices) {
+        if (i == notRice) continue
+        if (best == -1 || probs[i] > probs[best]) best = i
+    }
+    val classId = ModelConfig.CLASSES[best]
+
+    // Rule 2: the model is not sure enough
+    if (probs[best] < ModelConfig.NOT_SURE_THRESHOLD) {
+        return Prediction(ResultType.NOT_SURE, classId, probs[best])
+    }
+    // Rule 3: show the disease (or "healthy")
+    return Prediction(ResultType.DISEASE, classId, probs[best])
 }

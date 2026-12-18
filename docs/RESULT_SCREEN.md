@@ -49,6 +49,7 @@
   1. `not_rice` ≥ **0.9471** → `NOT_RICE`
   2. otherwise the best of the 6 rice classes < **0.57** → `NOT_SURE`
   3. otherwise → `DISEASE` (that class, with its probability)
+- The rule itself lives in a separate function `decide(probs)` at the bottom of `LeafClassifier.kt`; `predict(bitmap)` just calls `decide(getProbabilities(bitmap))`. Keeping it apart lets it be unit-tested without a phone (section 6).
 - Result: `data class Prediction(type, classId, confidence)` with `enum class ResultType { DISEASE, NOT_SURE, NOT_RICE }`.
 
 ## 4. How to change (teacher requests)
@@ -75,3 +76,26 @@
 | Laptop check: `python model_tools/check_model.py` | same class and about the same % as the phone |
 
 > The photo buttons on Home come from Tanjil's camera/gallery work. Until that is pushed, the screen can be opened for testing by temporarily starting `ResultActivity` with a photo path (do not commit that change).
+
+## 6. Automatic tests of the decision rule (unit tests)
+**File:** `app/src/test/java/com/eu/agroleaf/DecisionRuleTest.kt` (JUnit 4.13.2, `testImplementation` in `app/build.gradle.kts`).
+They give `decide()` made-up probabilities, so they run on the laptop in under a second, with no phone and no model.
+
+Run: Android Studio → right-click `DecisionRuleTest` → **Run**, or in a terminal `gradlew testDebugUnitTest`.
+
+| Test | Probabilities given | Expected |
+|---|---|---|
+| `clearDisease_isShown` | blast 0.97 | DISEASE, `blast`, 0.97 |
+| `healthyLeaf_isShownAsResult` | healthy 0.90 | DISEASE, `healthy` |
+| `lowConfidence_isNotSure` | leaf_smut 0.40, brown_spot 0.35 | NOT_SURE |
+| `exactlyAtNotSureLimit_isShown` | tungro 0.57 | DISEASE (0.57 is enough) |
+| `justBelowNotSureLimit_isNotSure` | tungro 0.569 | NOT_SURE |
+| `veryHighNotRice_isNotRice` | not_rice 0.98 | NOT_RICE |
+| `exactlyAtNotRiceLimit_isNotRice` | not_rice 0.9471 | NOT_RICE |
+| `notRiceBelowLimit_fallsToRiceClasses` | not_rice 0.90, sheath_blight 0.10 | NOT_SURE (not_rice is never shown as a disease) |
+| `tie_choosesFirstClass` | blast 0.5, brown_spot 0.5 | `blast` (first in `CLASSES`) |
+| `everyRiceClass_canBeShown` | each rice class 0.95 in turn | DISEASE with that class |
+
+**Result (18 Dec 2026):** 10 tests, 0 failures.
+
+**Why this matters:** if someone changes a limit in `ModelConfig.kt` or edits `decide()`, these tests show at once which behaviour changed. The two "exactly at the limit" tests prove that `>=` / `<` are on the right side.
