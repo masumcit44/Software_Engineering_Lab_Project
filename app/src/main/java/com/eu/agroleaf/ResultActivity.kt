@@ -1,7 +1,6 @@
 package com.eu.agroleaf
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -28,9 +27,8 @@ class ResultActivity : AppCompatActivity() {
 
         // 1. Get the photo that Home saved
         val path = intent.getStringExtra(EXTRA_IMAGE_PATH)
-        // Read the photo file directly (can switch to ImageUtils.loadBitmap later,
-        // which also shrinks huge photos and turns sideways photos the right way up).
-        val bitmap = if (path != null) BitmapFactory.decodeFile(path) else null
+        // PhotoLoader reads it smaller (no memory crash) and the right way up (better answers)
+        val bitmap = if (path != null) PhotoLoader.load(path) else null
         if (bitmap == null) {
             Toast.makeText(this, getString(R.string.msg_no_photo), Toast.LENGTH_SHORT).show()
             finish()

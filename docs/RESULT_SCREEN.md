@@ -1,7 +1,7 @@
 # Result screen — AgroLeaf AI
 
 **Owner:** Md. Masum Akondha
-**Files:** `ResultActivity.kt` · `activity_result.xml` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
+**Files:** `ResultActivity.kt` · `activity_result.xml` · `PhotoLoader.kt` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
 **Features:** F3 Detect · F4 Bangla name · F5 Confidence % · F6 Not Sure / Not Rice · F7 Symptoms · F8 Prevention · F9 Bangla text
 **Disease text:** read from Nazim's `app/src/main/assets/diseases.json`
 
@@ -9,8 +9,7 @@
 
 ## 1. How the screen works now (step by step)
 1. **Home** (Tanjil) saves the photo and opens this screen with the photo path in `EXTRA_IMAGE_PATH`.
-2. `onCreate` reads the photo with `BitmapFactory.decodeFile(path)`. No photo → Toast `msg_no_photo` → `finish()`.
-   *(Later this becomes Tanjil's `ImageUtils.loadBitmap(path)`, which also shrinks huge photos and turns sideways photos the right way up.)*
+2. `onCreate` reads the photo with `PhotoLoader.load(path)` (section 7). No photo → Toast `msg_no_photo` → `finish()`.
 3. The photo is shown in `imgLeaf`; `tvStatus` shows "ছবি পরীক্ষা করা হচ্ছে…" (`msg_checking`, set in the layout).
 4. `runModel()` starts a **background `Thread`** (the model takes a moment; the screen must not freeze), creates `LeafClassifier`, calls `predict(bitmap)`, closes the classifier, then `runOnUiThread { ... }` goes back to the screen thread.
 5. `if (!isFinishing)`: if the user already pressed Back, do nothing (no crash).
@@ -99,3 +98,28 @@ Run: Android Studio → right-click `DecisionRuleTest` → **Run**, or in a term
 **Result (18 Dec 2026):** 10 tests, 0 failures.
 
 **Why this matters:** if someone changes a limit in `ModelConfig.kt` or edits `decide()`, these tests show at once which behaviour changed. The two "exactly at the limit" tests prove that `>=` / `<` are on the right side.
+
+## 7. Opening the photo: `PhotoLoader.kt`
+The robustness test (`docs/AI_MODEL.md` section 9) found that a **sideways leaf changes the answer**, and a full-size camera photo (12 MP ≈ 48 MB in memory) can crash a cheap phone. `PhotoLoader.load(path)` fixes both:
+
+1. **Read only the size** (`inJustDecodeBounds = true`): no pixels yet, almost no memory.
+2. **Read the pixels smaller** with `inSampleSize = sampleSize(width, height, 512)`: keep halving while the shorter side stays ≥ 512. A 4000 × 3000 photo is read at 1000 × 750 (16× less memory). The model only needs 224 × 224, and the robustness test showed small photos keep the same answer.
+3. **Turn it upright**: `ExifInterface` gives the camera's orientation number (6 = 90°, 3 = 180°, 8 = 270°), `degreesFor()` turns it into degrees, and a `Matrix` with `postRotate` turns the bitmap. No EXIF (e.g. a screenshot) → kept as it is.
+
+Unit tests: `app/src/test/java/com/eu/agroleaf/PhotoLoaderTest.kt`
+
+| Test | Checks |
+|---|---|
+| `phoneCameraPhoto_isReadAtAQuarter` | 4000 × 3000 → sample 4 |
+| `sidewaysPhoto_givesTheSameSize` | 3000 × 4000 → sample 4 |
+| `smallPhoto_isNotShrunk` | 640 × 480 and 300 × 300 → sample 1 |
+| `exactlyTwiceTheLimit_isHalved` | 1024 × 1024 → sample 2 |
+| `shrunkPhoto_neverGoesBelowTheLimit` | 8 sizes from 512 to 6000: shorter side always ≥ 512 |
+| `exifOrientation_givesDegrees` | 1→0, 6→90, 3→180, 8→270, unknown→0 |
+
+| Teacher asks | Where | Edit |
+|---|---|---|
+| Read photos even smaller / bigger | `PhotoLoader.kt` | `MIN_SIDE = 256` / `1024` |
+| Show the photo exactly as saved (no turning) | `PhotoLoader.load` | remove step 3 |
+
+**Phone check (Day 5):** take a photo with the phone held sideways → it must appear upright on the Result screen.

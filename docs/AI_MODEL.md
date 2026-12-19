@@ -130,7 +130,7 @@ The noise photo (not a leaf) was **never** shown as a disease: "Not Sure" 7 time
 **What we learn:**
 - **Blur, small size and JPEG compression barely change the answer.** Chat-app photos and slightly shaky photos are fine.
 - **Light matters most.** A dark `blast.jpg` was called *brown spot* with 89% confidence: a wrong answer with high confidence. A dark `sheath_blight.jpg` became "Not Sure". → Ask users to take photos **in daylight**.
-- **Rotation changes answers** (`healthy.jpg` turned 90° → "Not Sure"; `leaf_smut.jpg` → brown spot 81%). The model learned mostly upright leaves. → The app must turn sideways phone photos the right way up before the model sees them (Tanjil's `ImageUtils` EXIF rotation fix).
+- **Rotation changes answers** (`healthy.jpg` turned 90° → "Not Sure"; `leaf_smut.jpg` → brown spot 81%). The model learned mostly upright leaves. → The app must turn sideways phone photos the right way up before the model sees them. **Fixed on 19 Dec 2026:** `PhotoLoader.kt` reads the EXIF orientation and turns the photo upright (see `docs/RESULT_SCREEN.md`).
 - **Zooming in on the leaf helps** (`brown_spot.jpg` became correct, 71%). → Ask users to **fill the frame with the leaf**.
 - 7 photos is a very small test. These are signs, not proof; the phone test with 20+ real photos (Day 5) checks them.
 
