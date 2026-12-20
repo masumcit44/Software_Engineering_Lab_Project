@@ -9,7 +9,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import org.json.JSONArray
+import com.eu.agroleaf.data.DiseaseRepository
 import kotlin.math.roundToInt
 
 // Result screen (features F3-F9): shows the photo, runs the model, then shows
@@ -74,7 +74,7 @@ class ResultActivity : AppCompatActivity() {
     // A disease (or healthy): name, confidence %, symptoms, prevention
     private fun showDisease(prediction: Prediction) {
         findViewById<TextView>(R.id.tvStatus).visibility = View.GONE
-        val disease = loadDisease(prediction.classId)   // text from diseases.json
+        val disease = DiseaseRepository(this).getById(prediction.classId)   // from the SQLite database
 
         // F4 + F9: Bangla name, English name in brackets
         val tvName = findViewById<TextView>(R.id.tvDiseaseName)
@@ -89,51 +89,10 @@ class ResultActivity : AppCompatActivity() {
 
         // F7 + F8: symptoms and prevention as bullet lists
         if (disease != null) {
-            findViewById<TextView>(R.id.tvSymptoms).text = bulletList(disease.symptomsBn)
-            findViewById<TextView>(R.id.tvPrevention).text = bulletList(disease.preventionBn)
+            findViewById<TextView>(R.id.tvSymptoms).text = bulletList(disease.symptoms.map { it.bn })
+            findViewById<TextView>(R.id.tvPrevention).text = bulletList(disease.prevention.map { it.bn })
             findViewById<View>(R.id.groupDetails).visibility = View.VISIBLE
         }
-    }
-
-    // The text the result screen needs for one disease
-    private class DiseaseText(
-        val nameBn: String,
-        val nameEn: String,
-        val symptomsBn: List<String>,
-        val preventionBn: List<String>
-    )
-
-    // Find one disease in assets/diseases.json by its id (e.g. "blast").
-    // Returns null if the file or the id is missing, so the screen still shows the id.
-    private fun loadDisease(id: String): DiseaseText? {
-        return try {
-            val json = assets.open("diseases.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val all = JSONArray(json)
-            for (i in 0 until all.length()) {
-                val item = all.getJSONObject(i)
-                if (item.getString("id") != id) continue
-                val name = item.getJSONObject("name")
-                return DiseaseText(
-                    nameBn = name.getString("bn"),
-                    nameEn = name.getString("en"),
-                    symptomsBn = banglaList(item.optJSONArray("symptoms")),
-                    preventionBn = banglaList(item.optJSONArray("prevention"))
-                )
-            }
-            null
-        } catch (e: Exception) {
-            null
-        }
-    }
-
-    // [{"bn": "...", "en": "..."}, ...] -> only the Bangla lines
-    private fun banglaList(array: JSONArray?): List<String> {
-        val lines = mutableListOf<String>()
-        if (array == null) return lines
-        for (i in 0 until array.length()) {
-            lines.add(array.getJSONObject(i).getString("bn"))
-        }
-        return lines
     }
 
     // Turn a list into lines that start with "• "

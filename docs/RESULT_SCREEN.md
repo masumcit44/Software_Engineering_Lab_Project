@@ -3,7 +3,7 @@
 **Owner:** Md. Masum Akondha
 **Files:** `ResultActivity.kt` · `activity_result.xml` · `PhotoLoader.kt` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
 **Features:** F3 Detect · F4 Bangla name · F5 Confidence % · F6 Not Sure / Not Rice · F7 Symptoms · F8 Prevention · F9 Bangla text
-**Disease text:** read from Nazim's `app/src/main/assets/diseases.json`
+**Disease text:** from the SQLite database (`DiseaseRepository`, see `docs/DATABASE.md`), which is filled from Nazim's `app/src/main/assets/diseases.json`
 
 ---
 
@@ -22,10 +22,10 @@
    | `DISEASE` | Bangla name + English name, "নিশ্চয়তা: 98%", symptoms and prevention | `showDisease()` |
 
 7. `showDisease()` hides `tvStatus` (`View.GONE`), then:
-   - `loadDisease(classId)` opens `assets/diseases.json`, walks the `JSONArray` and returns the entry whose `id` matches (e.g. `blast`) as a small `DiseaseText` (Bangla name, English name, Bangla symptoms, Bangla prevention).
+   - `DiseaseRepository(this).getById(classId)` reads the disease row with its symptoms, causes and prevention from the SQLite database (`docs/DATABASE.md`).
    - `tvDiseaseName` shows "ব্লাস্ট রোগ\n(Rice Blast)"-style text; `tvConfidence` shows the %: `(prediction.confidence * 100).roundToInt()` turns `0.873` into `87`.
    - `bulletList()` uses a `StringBuilder` to turn each list into lines starting with "• ", fills `tvSymptoms` and `tvPrevention`, and makes `groupDetails` visible.
-   - If the file or the id is missing, `loadDisease` returns `null` (inside `try/catch`), so the screen still shows the class id and %, and never crashes.
+   - If the id is not in the database, `getById` returns `null`, so the screen still shows the class id and %, and never crashes.
 8. **আবার স্ক্যান করুন** (`btnScanAgain`) → `finish()` → back to Home.
 
 ## 2. Screen parts (`activity_result.xml`)
@@ -60,9 +60,9 @@
 | Change the "Not Sure" limit (57% → 70%) | `ModelConfig.kt` | `NOT_SURE_THRESHOLD = 0.70f` |
 | Show "Not Sure" in red | `ResultActivity.showMessage` | use a red colour from Nazim's `colors.xml` |
 | Change any text | Nazim's `strings.xml` | e.g. `msg_not_sure` |
-| Change a disease's symptoms or prevention | Nazim's `assets/diseases.json` | edit the `bn` line in `symptoms` / `prevention` (no code change) |
-| Also show the causes | `ResultActivity.loadDisease` | read `item.optJSONArray("causes")` with `banglaList` and add a TextView |
-| Show English instead of Bangla | `ResultActivity.banglaList` | `getString("en")` instead of `getString("bn")` |
+| Change a disease's symptoms or prevention | Nazim's `assets/diseases.json` | edit the `bn` line, then raise `DB_VERSION` in `AgroDatabase.kt` (see `docs/DATABASE.md`) |
+| Also show the causes | `ResultActivity.showDisease` | `bulletList(disease.causes.map { it.bn })` into a new TextView |
+| Show English instead of Bangla | `ResultActivity.showDisease` | `.map { it.en }` instead of `.map { it.bn }` |
 
 ## 5. Test by hand
 | Photo | Expected now |
