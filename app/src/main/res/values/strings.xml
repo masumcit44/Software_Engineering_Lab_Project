@@ -23,6 +23,7 @@
     <string name="label_call_expert">আরও পরামর্শের জন্য কৃষি কল সেন্টার ১৬১২৩ নম্বরে ফোন করুন</string>
     <string name="msg_not_sure">আমি নিশ্চিত নই। আরও পরিষ্কার ছবি দিন।</string>
     <string name="msg_not_rice">এটি ধানপাতা নয়। ধানপাতার ছবি দিন।</string>
+    <string name="msg_saved">✔ ফলাফল আগের স্ক্যানে সংরক্ষিত হয়েছে</string>
     <string name="btn_scan_again">🔄 আবার স্ক্যান করুন</string>
 
     <!-- Disease information screens -->

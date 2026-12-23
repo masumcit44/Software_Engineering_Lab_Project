@@ -1,7 +1,7 @@
 # Local database — AgroLeaf AI
 
 **Owner:** Md. Masum Akondha (proposal section 7: database developer)
-**Files:** `app/src/main/java/com/eu/agroleaf/data/` → `AgroDatabase.kt` · `DiseaseRepository.kt` · `Models.kt`
+**Files:** `app/src/main/java/com/eu/agroleaf/data/` → `AgroDatabase.kt` · `DiseaseRepository.kt` · `ScanRepository.kt` · `Models.kt` · plus `ImageStore.kt`, `ResultText.kt`
 **Laptop check:** `python model_tools/db_check.py`
 
 The proposal (section 4) asks for a small SQLite database on the phone. It stores disease information and, later, the saved scan results. No internet and no extra library are needed: Android has SQLite built in (`SQLiteOpenHelper`).
@@ -15,7 +15,7 @@ The proposal (section 4) asks for a small SQLite database on the phone. It store
 | `disease` | `disease_id` (PK, e.g. `blast`), `name_en`, `name_bn`, `about_en`, `about_bn`, `severity`, `call_expert_bn` | `diseases.json`, once |
 | `symptom` | `symptom_id` (PK), `disease_id` (FK), `symptom_en`, `symptom_bn` | `diseases.json`, once |
 | `solution` | `solution_id` (PK), `disease_id` (FK), `solution_type` (`cause` / `prevention`), `solution_en`, `solution_bn` | `diseases.json`, once |
-| `scan_result` | `scan_id` (PK), `disease_id` (FK), `image_path`, `confidence_score`, `scan_date`, `scan_time` | the app, after a clear result (next step) |
+| `scan_result` | `scan_id` (PK), `disease_id` (FK), `image_path`, `confidence_score`, `scan_date`, `scan_time` | the app, after a clear result (section 5) |
 
 Relationships: one disease → many symptoms, many solutions, many saved scans (all one-to-many).
 
@@ -55,5 +55,29 @@ Foreign key OK: a scan with an unknown disease is refused. **Database check pass
 | Show diseases in A–Z order | `DiseaseRepository.getAll` | `ORDER BY name_en` |
 | See the real database on the phone | Android Studio → **View → Tool Windows → App Inspection → Database Inspector** | open `agroleaf.db` while the app runs |
 
-## 5. Next step
-Save each clear result into `scan_result` (photo copied into the app's own folder, only its path stored) and show the Scan History list (features F10 and F11).
+## 5. Saving scan results (F10)
+After the model answers, `ResultActivity.saveResult()` runs on the same background thread:
+
+1. `ResultText.shouldSave(prediction)`: only `DISEASE` results are saved (this includes "healthy"). **"Not Sure" and "Not Rice" are never saved**, so every saved scan has a disease (proposal 4.3).
+2. The disease must exist in the `disease` table (otherwise the foreign key would refuse it anyway).
+3. `ImageStore.keepForHistory()` copies the photo into the app's private folder `files/scans/scan_<time>.jpg`. Only this **path** goes into the database, not the picture itself.
+4. `ScanRepository.save(diseaseId, imagePath, confidence)` inserts a `scan_result` row with today's `scan_date` (`2026-12-23`) and `scan_time` (`14:05`).
+5. The Result screen shows "✔ ফলাফল আগের স্ক্যানে সংরক্ষিত হয়েছে" (`tvSaved`).
+6. It saves only the first time the screen opens (`savedInstanceState == null`), so turning the phone does not save the same scan twice. If saving fails, the result is still shown.
+
+`ScanRepository` also has what the Scan History screen (F11) needs:
+
+| Function | Does |
+|---|---|
+| `getAll()` | every saved scan with its disease name, **newest first** (`ORDER BY scan_id DESC`) |
+| `getById(id)` | one scan, or `null` |
+| `count()` | how many scans |
+| `delete(id)` | deletes the row **and** its photo file |
+| `deleteAll()` | deletes every scan and photo |
+
+Unit tests: `app/src/test/java/com/eu/agroleaf/ResultTextTest.kt` (5 tests: % rounding, bullet list, only clear results saved, decide() → save rule end to end).
+
+Check on the phone: scan `blast.jpg` → "saved" note appears; then App Inspection → Database Inspector → `scan_result` has one new row. Scan a wall photo → no "saved" note, no new row.
+
+## 6. Next step
+The Scan History screens (list newest first + one-scan detail) that use `ScanRepository.getAll()` / `getById()` (feature F11).

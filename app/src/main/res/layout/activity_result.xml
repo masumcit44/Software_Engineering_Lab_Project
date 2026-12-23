@@ -113,6 +113,15 @@
         </LinearLayout>
 
         <!-- Back to Home to scan another photo -->
+        <!-- F10: "saved to history" note, shown after a clear result -->
+        <TextView
+            android:id="@+id/tvSaved"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/agro_green_dark"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/btnScanAgain"
             android:layout_width="match_parent"
