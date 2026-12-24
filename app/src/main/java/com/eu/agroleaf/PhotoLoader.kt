@@ -17,8 +17,11 @@ object PhotoLoader {
     // Keep the shorter side at least this big (plenty for the 224 x 224 model and the screen)
     const val MIN_SIDE = 512
 
+    // Small photos for the scan history list
+    const val THUMB_SIDE = 128
+
     // Returns the photo ready for the screen and the model, or null if it cannot be read
-    fun load(path: String): Bitmap? {
+    fun load(path: String, minSide: Int = MIN_SIDE): Bitmap? {
         // Step 1: read only the width and height (no pixels yet)
         val bounds = BitmapFactory.Options()
         bounds.inJustDecodeBounds = true
@@ -27,7 +30,7 @@ object PhotoLoader {
 
         // Step 2: read the pixels at a smaller size
         val options = BitmapFactory.Options()
-        options.inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, MIN_SIDE)
+        options.inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, minSide)
         val bitmap = BitmapFactory.decodeFile(path, options) ?: return null
 
         // Step 3: turn it the right way up

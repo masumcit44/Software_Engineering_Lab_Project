@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One saved scan (HistoryDetailActivity): photo, disease, confidence, date and time.
+     Keep every android:id (the Kotlin code uses them). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Leaf photo -->
+        <ImageView
+            android:id="@+id/imgLeaf"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter"
+            tools:src="@mipmap/ic_launcher" />
+
+        <!-- Card: disease name, confidence, date and time -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/rounded_button"
+            android:backgroundTint="@color/agro_light"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvDiseaseName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/agro_green"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                tools:text="ব্লাস্ট রোগ" />
+
+            <TextView
+                android:id="@+id/tvConfidence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/history_text"
+                android:textSize="18sp"
+                tools:text="নিশ্চয়তা: 98%" />
+
+            <TextView
+                android:id="@+id/tvDateTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/history_date"
+                android:textSize="16sp"
+                tools:text="তারিখ: 2026-12-24  15:10" />
+        </LinearLayout>
+
+        <!-- Green button: opens the disease information -->
+        <Button
+            android:id="@+id/btnOpenDisease"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/rounded_button"
+            android:backgroundTint="@color/agro_green"
+            android:text="@string/btn_open_disease"
+            android:textColor="@color/white"
+            android:textSize="18sp" />
+
+        <!-- Red button: deletes this scan -->
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/rounded_button"
+            android:backgroundTint="@color/history_delete"
+            android:text="@string/btn_delete_scan"
+            android:textColor="@color/white"
+            android:textSize="18sp" />
+
+    </LinearLayout>
+</ScrollView>

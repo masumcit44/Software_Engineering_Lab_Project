@@ -12,6 +12,7 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main")
+SCAN_KT = os.path.join(ROOT, "java", "com", "eu", "agroleaf", "data", "ScanRepository.kt")
 KT = os.path.join(ROOT, "java", "com", "eu", "agroleaf", "data", "AgroDatabase.kt")
 JSON_FILE = os.path.join(ROOT, "assets", "diseases.json")
 NOT_DISEASES = {"not_rice", "not_sure"}
@@ -61,4 +62,15 @@ try:
     print("PROBLEM: a scan with an unknown disease was accepted")
 except sqlite3.IntegrityError:
     print("Foreign key OK: a scan with an unknown disease is refused")
+# Scan history (F11): run the app's own SELECT and check that the newest scan comes first
+select = re.search(r'SELECT = """(.*?)"""', open(SCAN_KT, encoding="utf-8").read(), re.S).group(1)
+for did, day in (("blast", "2026-12-22"), ("tungro", "2026-12-23"), ("healthy", "2026-12-24")):
+    db.execute("INSERT INTO scan_result (disease_id, image_path, confidence_score, scan_date, scan_time) "
+               "VALUES (?, '/x.jpg', 0.9, ?, '10:00')", (did, day))
+order = [row[1] for row in db.execute(select + " ORDER BY s.scan_id DESC")]
+if order == ["healthy", "tungro", "blast"]:
+    print("History OK: newest scan first")
+else:
+    ok = False
+    print("PROBLEM: wrong history order", order)
 print("Database check passed." if ok else "Database check FAILED.")

@@ -10,6 +10,13 @@
     <color name="agro_warning">#E65100</color>
     <!-- Normal text -->
     <color name="agro_text">#212121</color>
+    <!-- Scan history screens -->
+    <color name="history_clear">#9C27B0</color>
+    <color name="history_delete">#C62828</color>
+    <color name="history_text">#333333</color>
+    <color name="history_date">#616161</color>
+    <color name="history_date_small">#757575</color>
+    <color name="history_divider">#323232</color>
     <!-- Kept from the Android template -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

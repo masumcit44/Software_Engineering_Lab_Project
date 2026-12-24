@@ -79,5 +79,30 @@ Unit tests: `app/src/test/java/com/eu/agroleaf/ResultTextTest.kt` (5 tests: % ro
 
 Check on the phone: scan `blast.jpg` → "saved" note appears; then App Inspection → Database Inspector → `scan_result` has one new row. Scan a wall photo → no "saved" note, no new row.
 
-## 6. Next step
-The Scan History screens (list newest first + one-scan detail) that use `ScanRepository.getAll()` / `getById()` (feature F11).
+## 6. Scan History screens (F11)
+**Files:** `HistoryActivity.kt` + `activity_history.xml` (list) · `item_scan.xml` (one row) · `HistoryDetailActivity.kt` + `activity_history_detail.xml` (one scan) · `drawable/rounded_button.xml`, `drawable/history_divider.xml`
+
+**List (`HistoryActivity`)**
+1. `onResume()` calls `loadScans()` every time the screen is shown, so a scan deleted in the detail screen disappears from the list.
+2. A background `Thread` runs `ScanRepository.getAll()` (newest first) and reads a small copy of each photo: `PhotoLoader.load(path, PhotoLoader.THUMB_SIDE)`.
+3. `showScans()` uses a `for` loop to add one `item_scan.xml` row per scan to `listHistory`. No scans: it shows `tvEmpty` and hides the "delete all" button.
+4. Tapping a row sends the `scan_id` to the detail screen with `EXTRA_SCAN_ID`.
+5. "সব মুছে ফেলুন" asks first (`AlertDialog`), then calls `deleteAll()`.
+
+**Detail (`HistoryDetailActivity`)**
+1. Reads the scan with `getById(scanId)`. If it is `null`: a short message, and the screen closes.
+2. Shows the photo, the disease name in Bangla and English, the confidence %, the date and the time.
+3. `btnOpenDisease` opens `DiseaseDetailActivity` with the disease id. `btnDelete` asks first, then deletes the row and its photo.
+
+**How to change**
+
+| Request | Where | Edit |
+|---|---|---|
+| Oldest scan first | `ScanRepository.getAll` | `DESC` → `ASC` |
+| Bigger photos in the list | `item_scan.xml` | `imgThumb` width and height |
+| Line between rows | `drawable/history_divider.xml` | height or colour |
+
+**Checked on the laptop:** the app builds, the unit tests pass, and `db_check.py` runs the app's own history query and finds the newest scan first. The screens have not been run on a phone yet.
+
+## 7. Next step
+A "আগের স্ক্যান" button on the Home screen that opens `HistoryActivity`: `startActivity(Intent(this, HistoryActivity::class.java))`. Until then no screen opens the history.

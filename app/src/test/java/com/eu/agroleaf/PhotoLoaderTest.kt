@@ -39,6 +39,12 @@ class PhotoLoaderTest {
     }
 
     @Test
+    fun historyThumbnail_isMuchSmaller() {
+        // 4000 x 3000: 3000/16 = 187 >= 128, 3000/32 = 93 < 128
+        assertEquals(16, PhotoLoader.sampleSize(4000, 3000, PhotoLoader.THUMB_SIDE))
+    }
+
+    @Test
     fun exifOrientation_givesDegrees() {
         // EXIF numbers: 1 = normal, 6 = turn 90, 3 = turn 180, 8 = turn 270
         assertEquals(0, PhotoLoader.degreesFor(1))
