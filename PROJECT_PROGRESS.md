@@ -35,8 +35,8 @@
 | 07 | Day 4: theme, button style, screen titles | done 0691b30 |
 | 08 | Day 4: abiFilters smaller APK, verify build | done e873d6a |
 | 09 | Day 5: big photo / odd-shape refusal (isSaneSize); EXIF + downscale already in Masum PhotoLoader (7 tests) | done 58eb8a3 |
-| 10 | Day 5: diseases.json validation tests (guards broken JSON); Disease List already survives DB errors | done (hash in next entry) |
-| 11 | Lint run and fixes | pending |
+| 10 | Day 5: diseases.json validation tests (guards broken JSON); Disease List already survives DB errors | done 05039b2 |
+| 11 | Lint run + triage doc (0 errors, 60 warnings, none in own files actionable) | done (hash in next entry) |
 | 12 | Security review (manifest exports, backup rules, FileProvider scope, secrets) | pending |
 | 13 | Day 6: version 1.0 | pending |
 | 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release without approval) | pending |
@@ -64,9 +64,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 09 | 2026-12-26 | isSaneSize: refuse >100 MP, >10:1, zero/negative sizes (2 tests; 38 total) | 58eb8a3 | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
 
-| 10 | 2026-12-26 | DiseasesJsonTest (5 tests; 43 total) + test-only org.json dependency | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
+| 10 | 2026-12-26 | DiseasesJsonTest (5 tests; 43 total) + test-only org.json dependency | 05039b2 | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
 
-Next: CP11 lint. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 11 | 2026-12-26 | lintDebug: 0 errors / 60 warnings; docs/LINT_BASELINE.md triage (docs only, no code change) | (see next entry) | ok | lintDebug BUILD SUCCESSFUL; reviewer CHANGES REQUESTED then APPROVE |
+
+Next: CP12 security review. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
