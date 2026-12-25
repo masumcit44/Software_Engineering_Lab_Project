@@ -8,9 +8,13 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
 
 // Home screen: take photo, upload photo, history (Masum's F11), disease info, about.
 class MainActivity : AppCompatActivity() {
+
+    // A gallery photo that finished copying while Home was in the background
+    private var pendingPhoto: String? = null
 
     // Camera: the camera app saves a full photo into our file, then says true (saved) or false
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
@@ -28,7 +32,12 @@ class MainActivity : AppCompatActivity() {
                     applicationContext, uri, "gallery_${System.currentTimeMillis()}.jpg")
                 runOnUiThread {
                     if (isFinishing || isDestroyed) return@runOnUiThread
-                    if (path != null) openIfPhoto(path) else showNoPhoto()
+                    when {
+                        path == null -> showNoPhoto()
+                        // Home is in the background (user pressed Home): open it when they come back
+                        !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) -> pendingPhoto = path
+                        else -> openIfPhoto(path)
+                    }
                 }
             }.start()
         }
@@ -55,6 +64,7 @@ class MainActivity : AppCompatActivity() {
 
     // Open the camera app. FileProvider makes a safe address (Uri) for our photo file.
     private fun startCamera() {
+        pendingPhoto = null   // a newer choice replaces an older, unfinished one
         val file = ImageUtils.cameraFile(this)
         val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
         try {
@@ -64,8 +74,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        val path = pendingPhoto ?: return
+        pendingPhoto = null
+        openIfPhoto(path)
+    }
+
     // Open the gallery picker (some phones have none: show a message instead of crashing)
     private fun startGallery() {
+        pendingPhoto = null
         try {
             pickPhoto.launch("image/*")
         } catch (e: ActivityNotFoundException) {

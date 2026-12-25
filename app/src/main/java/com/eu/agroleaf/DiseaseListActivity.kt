@@ -21,7 +21,7 @@ class DiseaseListActivity : AppCompatActivity() {
         setContentView(R.layout.activity_disease_list)
 
         val all = try {
-            DiseaseRepository(this).getAll()
+            DiseaseCards.visible(DiseaseRepository(this).getAll())
         } catch (e: Exception) {
             emptyList()   // the database could not be read: show a message, do not crash
         }
