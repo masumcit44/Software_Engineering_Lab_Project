@@ -34,8 +34,8 @@
 | 06 | Day 3: disease card safety filter + tests; pending-gallery-photo lifecycle fix | done 14206c2 |
 | 07 | Day 4: theme, button style, screen titles | done 0691b30 |
 | 08 | Day 4: abiFilters smaller APK, verify build | done e873d6a |
-| 09 | Day 5: big photo / odd-shape refusal (isSaneSize); EXIF + downscale already in Masum PhotoLoader (7 tests) | done (hash in next entry) |
-| 10 | Day 5: bad file / broken JSON handling + tests | pending |
+| 09 | Day 5: big photo / odd-shape refusal (isSaneSize); EXIF + downscale already in Masum PhotoLoader (7 tests) | done 58eb8a3 |
+| 10 | Day 5: diseases.json validation tests (guards broken JSON); Disease List already survives DB errors | done (hash in next entry) |
 | 11 | Lint run and fixes | pending |
 | 12 | Security review (manifest exports, backup rules, FileProvider scope, secrets) | pending |
 | 13 | Day 6: version 1.0 | pending |
@@ -62,9 +62,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 08 | 2026-12-26 | abiFilters arm64-v8a+armeabi-v7a: debug APK 162.2 MB -> 77.5 MB (measured) | e873d6a | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (note: x86 emulators can no longer install it) |
 
-| 09 | 2026-12-26 | isSaneSize: refuse >100 MP, >10:1, zero/negative sizes (2 tests; 38 total) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
+| 09 | 2026-12-26 | isSaneSize: refuse >100 MP, >10:1, zero/negative sizes (2 tests; 38 total) | 58eb8a3 | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
 
-Next: CP10 diseases.json / seeding robustness tests. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 10 | 2026-12-26 | DiseasesJsonTest (5 tests; 43 total) + test-only org.json dependency | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
+
+Next: CP11 lint. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.

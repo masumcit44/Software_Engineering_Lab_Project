@@ -37,4 +37,6 @@ dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
     // Unit tests that run on the laptop (./gradlew testDebugUnitTest)
     testImplementation("junit:junit:4.13.2")
+    // Real JSON parser for laptop tests (Android's own org.json is only a stub there)
+    testImplementation("org.json:json:20240303")
 }
