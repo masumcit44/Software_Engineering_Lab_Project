@@ -14,8 +14,8 @@ android {
         applicationId = "com.eu.agroleaf"
         minSdk = 24          // Android 7.0 and newer
         targetSdk = 34       // 34 keeps the normal status bar (35+ forces edge-to-edge drawing)
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2      // a whole number that must go up with every release
+        versionName = "1.0"  // the version people see
 
         // Keep only the phone CPU types (ARM). x86 libraries are for emulators and make the APK much bigger.
         // Note: an x86 emulator image can no longer run this build; use a real phone or an ARM image.
