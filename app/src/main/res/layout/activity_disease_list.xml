@@ -1,15 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder. Tanjil fills this layout on Day 3. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Disease List screen: a title, then the cards (added by DiseaseListActivity into listContainer) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/agro_light">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="DiseaseListActivity"
-        android:textSize="18sp" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-</LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/disease_list_title"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/agro_green_dark" />
+
+        <!-- Shown only when there are no diseases to list (data missing) -->
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/msg_no_info"
+            android:textSize="16sp"
+            android:textColor="@color/agro_text"
+            android:visibility="gone" />
+
+        <!-- The cards go in here (one per disease) -->
+        <LinearLayout
+            android:id="@+id/listContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

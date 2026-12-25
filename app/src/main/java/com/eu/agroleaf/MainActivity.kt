@@ -19,8 +19,19 @@ class MainActivity : AppCompatActivity() {
 
     // Gallery: gives us the chosen photo's address (Uri), or null if the user went back
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        val path = if (uri != null) ImageUtils.copyFromUri(this, uri, "gallery.jpg") else null
-        if (path != null) openIfPhoto(path) else showNoPhoto()
+        if (uri == null) {
+            showNoPhoto()
+        } else {
+            // Copying a big or cloud photo can be slow: do it off the screen thread
+            Thread {
+                val path = ImageUtils.copyFromUri(
+                    applicationContext, uri, "gallery_${System.currentTimeMillis()}.jpg")
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    if (path != null) openIfPhoto(path) else showNoPhoto()
+                }
+            }.start()
+        }
     }
 
     // Called when the screen opens: show the layout and connect the buttons
@@ -29,7 +40,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         findViewById<Button>(R.id.btnTakePhoto).setOnClickListener { startCamera() }
-        findViewById<Button>(R.id.btnUploadPhoto).setOnClickListener { pickPhoto.launch("image/*") }
+        findViewById<Button>(R.id.btnUploadPhoto).setOnClickListener { startGallery() }
         // F11: open the Scan History screen
         findViewById<Button>(R.id.btnHistory).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
@@ -50,6 +61,15 @@ class MainActivity : AppCompatActivity() {
             takePhoto.launch(uri)
         } catch (e: ActivityNotFoundException) {
             showNoPhoto()   // this phone has no camera app
+        }
+    }
+
+    // Open the gallery picker (some phones have none: show a message instead of crashing)
+    private fun startGallery() {
+        try {
+            pickPhoto.launch("image/*")
+        } catch (e: ActivityNotFoundException) {
+            showNoPhoto()
         }
     }
 

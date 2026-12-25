@@ -44,6 +44,34 @@ class ImageUtilsTest {
     }
 
     @Test
+    fun copyStream_exactLimitPasses_oneOverFails() {
+        assertTrue(ImageUtils.copyStreamTo(ByteArrayInputStream(ByteArray(500)), tmp.newFile("a.jpg"), 500))
+        assertFalse(ImageUtils.copyStreamTo(ByteArrayInputStream(ByteArray(501)), tmp.newFile("b.jpg"), 500))
+    }
+
+    @Test
+    fun safeName_dropsFolderParts() {
+        assertEquals("x.jpg", ImageUtils.safeName("../../x.jpg"))
+        assertEquals("photo.jpg", ImageUtils.safeName(""))
+    }
+
+    @Test
+    fun deleteOldFiles_removesOnlyOldOnes() {
+        val old = tmp.newFile("old.jpg").apply { setLastModified(1_000L) }
+        val fresh = tmp.newFile("fresh.jpg").apply { setLastModified(9_500L) }
+        ImageUtils.deleteOldFiles(tmp.root, maxAgeMs = 2_000L, now = 10_000L)
+        assertFalse(old.exists())
+        assertTrue(fresh.exists())
+    }
+
+    // file_paths.xml must share exactly the folder ImageUtils saves the camera photo into
+    @Test
+    fun fileProviderPaths_matchCameraFolder() {
+        val xml = java.io.File("src/main/res/xml/file_paths.xml").readText()
+        assertTrue(xml.contains("path=\"${ImageUtils.CAMERA_DIR}/\""))
+    }
+
+    @Test
     fun cameraFile_isInsideCameraFolder_andOldPhotoIsRemoved() {
         val first = ImageUtils.cameraFileIn(tmp.root)
         first.writeText("old photo")

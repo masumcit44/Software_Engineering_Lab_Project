@@ -17,6 +17,7 @@ object ImageUtils {
     // It must match res/xml/file_paths.xml (only this folder is shared with the camera).
     const val CAMERA_DIR = "camera"
     private const val CAMERA_FILE = "camera.jpg"
+    private const val OLD_FILE_MS = 60L * 60 * 1000   // gallery copies older than 1 hour are removed
     private const val GALLERY_DIR = "gallery"
 
     // The file the camera app saves into. An old photo is removed first.
@@ -34,14 +35,26 @@ object ImageUtils {
 
     // Copy the photo the user picked in the gallery into our cache. Returns the path,
     // or null if it cannot be read (missing, too big, permission lost ...).
+    // Slow for big or cloud photos: call it from a background thread, not the screen thread.
     fun copyFromUri(context: Context, uri: Uri, fileName: String): String? {
-        val target = File(File(context.cacheDir, GALLERY_DIR).apply { mkdirs() }, fileName)
+        val dir = File(context.cacheDir, GALLERY_DIR).apply { mkdirs() }
+        deleteOldFiles(dir, OLD_FILE_MS)
+        val target = File(dir, safeName(fileName))
         return try {
             val input = context.contentResolver.openInputStream(uri) ?: return null
             if (copyStreamTo(input, target)) target.absolutePath else null
         } catch (e: Exception) {
             null
         }
+    }
+
+    // Keep only the file name part, so "../x" can never leave the folder
+    fun safeName(fileName: String): String =
+        File(fileName).name.ifBlank { "photo.jpg" }
+
+    // Remove files in a folder that are older than maxAgeMs (stops old gallery copies piling up)
+    fun deleteOldFiles(dir: File, maxAgeMs: Long, now: Long = System.currentTimeMillis()) {
+        dir.listFiles()?.forEach { if (it.isFile && now - it.lastModified() > maxAgeMs) it.delete() }
     }
 
     // Copy a stream into a file. On any problem the half-written file is deleted and false returned.

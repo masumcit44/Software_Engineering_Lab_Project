@@ -29,8 +29,8 @@
 | 01 | Audit + this progress file (docs only) | done a201dd5 |
 | 02 | Day 1 c2: real Home screen, keep History button | done 9452506 |
 | 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | done bed99f1 |
-| 04 | Day 2: ImageUtils unit tests (copy limit, cleanup, camera folder) | done (hash in next entry) |
-| 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json | pending |
+| 04 | Day 2: ImageUtils unit tests (copy limit, cleanup, camera folder) | done e8190f8 |
+| 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json (+ review fixes for 02-05) | done (hash in next entry) |
 | 06 | Day 3: disease list tests + detail navigation | pending |
 | 07 | Day 4: theme, button style, screen titles | pending |
 | 08 | Day 4: abiFilters smaller APK, verify build | pending |
@@ -52,12 +52,15 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 03 | 2026-12-26 | camera + gallery, FileProvider scoped to cache/camera, ImageUtils | bed99f1 | ok | testDebugUnitTest+assembleDebug OK; no on-device test yet |
 
-| 04 | 2026-12-26 | ImageUtils unit tests (4 new; 26 total pass) | (see next entry) | ok | testDebugUnitTest OK |
+| 04 | 2026-12-26 | ImageUtils unit tests (4 new; 26 total pass) | e8190f8 | ok | testDebugUnitTest OK |
 
-Next: CP05 disease list on DiseaseRepository.
+| 05 | 2026-12-26 | disease list on DiseaseRepository; review fixes: gallery copy off main thread, unique names + cleanup, picker guard, inline empty message, 4 more tests (30 total) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; independent reviewer: CHANGES REQUESTED then APPROVE (open minor: result dropped if app backgrounded during slow copy) |
+
+Next: CP06 disease list robustness + detail navigation tests.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
+
 
 
 
