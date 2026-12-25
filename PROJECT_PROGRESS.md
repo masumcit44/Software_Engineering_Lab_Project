@@ -1,0 +1,52 @@
+﻿# PROJECT_PROGRESS
+
+## Project information
+- Project: AgroLeaf AI (Android, Kotlin, ONNX Runtime)
+- Repository: https://github.com/masumcit44/Software_Engineering_Lab_Project
+- Working branch: `tanjil74432/work` (created from `origin/main` @ 6dce07a; upstream deliberately unset, `push.default=nothing`)
+- Git identity: Tanjil Shaiket <tanjilshaiket74432@gmail.com>; no AI trailers
+- Audit date: 2026-12-26
+
+## Initial audit (status: done)
+- Baseline on `main` @ 6dce07a: `testDebugUnitTest` + `assembleDebug` BUILD SUCCESSFUL (JDK 17, SDK 37.1, Gradle 9.9.3).
+- `Tanjil_Tasks.rar` Day 2-7 are NOT on `main`. Only the Day 1 skeleton exists.
+- Do not copy archive files over `main`: archive `MainActivity.kt` drops Masum's History button (F11); archive `build.gradle.kts` drops `testImplementation junit`. Changes must be merged by hand.
+- Archive `ImageUtils.kt` (Day 2/5) overlaps Masum's `PhotoLoader.kt`/`ImageStore.kt` (EXIF + downscale). Reuse theirs; add only what is missing.
+- Archive `DiseaseInfo.kt` overlaps Masum's `data/DiseaseRepository.kt` (SQLite). Day 3/5 needs reconciling, not duplicating.
+- Archive `strings.xml`-dependent keys (e.g. `msg_no_photo`, `btn_take_photo`) must be checked against Nazim's current `strings.xml`.
+
+## Issues
+| Sev | Issue | Status |
+|---|---|---|
+| High | Archive files would regress teammates' work if copied | open, handled by manual merge |
+| Medium | Duplicate image/disease loaders (ImageUtils vs PhotoLoader/ImageStore, DiseaseInfo vs DiseaseRepository) | open |
+| Medium | Home screen still the Day-1 placeholder look (btnHistory only) | open |
+| Low | No version 1.0, no BUILD_AND_RELEASE.md, no viva notes | open |
+
+## Roadmap v2 (10 h target, 16 checkpoints, intervals ~30/40/50 min; a checkpoint with no real verified change is reported as skipped, never padded)
+| # | Milestone | Status |
+|---|---|---|
+| 01 | Audit + this progress file (docs only) | in progress |
+| 02 | Day 1 c2: real Home screen, keep History button | pending |
+| 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | pending |
+| 04 | Day 2: reuse PhotoLoader/ImageStore for saving/loading; unit tests | pending |
+| 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json | pending |
+| 06 | Day 3: disease list tests + detail navigation | pending |
+| 07 | Day 4: theme, button style, screen titles | pending |
+| 08 | Day 4: abiFilters smaller APK, verify build | pending |
+| 09 | Day 5: big photo + EXIF rotation edge cases (reuse PhotoLoader) + tests | pending |
+| 10 | Day 5: bad file / broken JSON handling + tests | pending |
+| 11 | Lint run and fixes | pending |
+| 12 | Security review (manifest exports, backup rules, FileProvider scope, secrets) | pending |
+| 13 | Day 6: version 1.0 | pending |
+| 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release without approval) | pending |
+| 15 | Day 7: docs/TANJIL_VIVA_NOTES.md | pending |
+| 16 | Final audit, docs sync, full test + build | pending |
+
+Execution: in-session only. No background automation (not available / not approved).
+## GitHub progress
+No pushes yet.
+
+## Testing progress
+- Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
+
