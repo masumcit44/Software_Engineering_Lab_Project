@@ -39,8 +39,8 @@
 | 11 | Lint run + triage doc (0 errors, 60 warnings, none in own files actionable) | done 501ada5 |
 | 12 | Security review doc + allowBackup=false | done 7b5590a |
 | 13 | Day 6: version 1.0 (versionCode 2) | done 64e61fa |
-| 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release made) | done (hash in next entry) |
-| 15 | Day 7: docs/TANJIL_VIVA_NOTES.md | pending |
+| 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release made) | done 5d692d6 |
+| 15 | Day 7: docs/TANJIL_VIVA_NOTES.md (mock-viva table left empty: no viva held) | done (hash in next entry) |
 | 16 | Final audit, docs sync, full test + build | pending |
 
 Execution: in-session only. No background automation (not available / not approved).
@@ -72,9 +72,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 13 | 2026-12-26 | versionCode 2 / versionName 1.0 (verified in merged manifest) | 64e61fa | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
 
-| 14 | 2026-12-26 | docs/BUILD_AND_RELEASE.md (facts checked against build output; checklist NOT run on a phone) | (see next entry) | ok | docs only; reviewer APPROVE (4 nits applied) |
+| 14 | 2026-12-26 | docs/BUILD_AND_RELEASE.md (facts checked against build output; checklist NOT run on a phone) | 5d692d6 | ok | docs only; reviewer APPROVE (4 nits applied) |
 
-Next: CP15 viva notes. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 15 | 2026-12-26 | docs/TANJIL_VIVA_NOTES.md adapted to real code; review-change table | (see next entry) | ok | docs only; reviewer APPROVE (nits applied) |
+
+Next: CP16 final audit. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
