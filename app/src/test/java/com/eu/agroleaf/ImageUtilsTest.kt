@@ -50,6 +50,24 @@ class ImageUtilsTest {
     }
 
     @Test
+    fun saneSize_acceptsNormalPhotos() {
+        assertTrue(ImageUtils.isSaneSize(4000, 3000))   // 12 MP phone photo
+        assertTrue(ImageUtils.isSaneSize(3000, 4000))   // same, portrait
+        assertTrue(ImageUtils.isSaneSize(640, 480))
+        assertTrue(ImageUtils.isSaneSize(10_000, 10_000))   // exactly 100 MP is allowed
+    }
+
+    @Test
+    fun saneSize_refusesBrokenHugeOrThinImages() {
+        assertFalse(ImageUtils.isSaneSize(0, 100))
+        assertFalse(ImageUtils.isSaneSize(100, -1))
+        assertFalse(ImageUtils.isSaneSize(10_001, 10_000))     // just over 100 MP
+        assertFalse(ImageUtils.isSaneSize(Int.MAX_VALUE, Int.MAX_VALUE))   // no overflow
+        assertFalse(ImageUtils.isSaneSize(5000, 100))          // 50:1 strip
+        assertTrue(ImageUtils.isSaneSize(1000, 100))           // exactly 10:1 is allowed
+    }
+
+    @Test
     fun safeName_dropsFolderParts() {
         assertEquals("x.jpg", ImageUtils.safeName("../../x.jpg"))
         assertEquals("photo.jpg", ImageUtils.safeName(""))

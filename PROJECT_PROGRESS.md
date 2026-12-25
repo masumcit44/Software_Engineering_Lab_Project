@@ -33,8 +33,8 @@
 | 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json (+ review fixes for 02-05) | done f02319f |
 | 06 | Day 3: disease card safety filter + tests; pending-gallery-photo lifecycle fix | done 14206c2 |
 | 07 | Day 4: theme, button style, screen titles | done 0691b30 |
-| 08 | Day 4: abiFilters smaller APK, verify build | done (hash in next entry) |
-| 09 | Day 5: big photo + EXIF rotation edge cases (reuse PhotoLoader) + tests | pending |
+| 08 | Day 4: abiFilters smaller APK, verify build | done e873d6a |
+| 09 | Day 5: big photo / odd-shape refusal (isSaneSize); EXIF + downscale already in Masum PhotoLoader (7 tests) | done (hash in next entry) |
 | 10 | Day 5: bad file / broken JSON handling + tests | pending |
 | 11 | Lint run and fixes | pending |
 | 12 | Security review (manifest exports, backup rules, FileProvider scope, secrets) | pending |
@@ -60,9 +60,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 07 | 2026-12-26 | green theme, AgroButton style, per-screen titles; windowBackground dropped after review (would hide History cards) | 0691b30 | ok | testDebugUnitTest+assembleDebug OK; reviewer CHANGES REQUESTED then APPROVE |
 
-| 08 | 2026-12-26 | abiFilters arm64-v8a+armeabi-v7a: debug APK 162.2 MB -> 77.5 MB (measured) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (note: x86 emulators can no longer install it) |
+| 08 | 2026-12-26 | abiFilters arm64-v8a+armeabi-v7a: debug APK 162.2 MB -> 77.5 MB (measured) | e873d6a | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (note: x86 emulators can no longer install it) |
 
-Next: CP09 big photo + EXIF edge cases. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 09 | 2026-12-26 | isSaneSize: refuse >100 MP, >10:1, zero/negative sizes (2 tests; 38 total) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
+
+Next: CP10 diseases.json / seeding robustness tests. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.

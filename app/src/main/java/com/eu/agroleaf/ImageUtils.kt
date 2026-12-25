@@ -13,6 +13,10 @@ object ImageUtils {
     // A gallery photo bigger than this is refused (protects a cheap phone's storage)
     const val MAX_PHOTO_BYTES = 40L * 1024 * 1024
 
+    // Photos with more pixels than this (about 100 MP) or a longer-than-10:1 shape are refused
+    const val MAX_PIXELS = 100_000_000L
+    const val MAX_ASPECT_RATIO = 10.0
+
     // Folder inside the cache where the camera app saves its photo.
     // It must match res/xml/file_paths.xml (only this folder is shared with the camera).
     const val CAMERA_DIR = "camera"
@@ -84,6 +88,15 @@ object ImageUtils {
     fun isReadablePhoto(path: String): Boolean {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, bounds)
-        return bounds.outWidth > 0 && bounds.outHeight > 0
+        return isSaneSize(bounds.outWidth, bounds.outHeight)
+    }
+
+    // A real photo has a positive size, is not absurdly large (a 100 MP+ panorama or a crafted
+    // file would exhaust a cheap phone's memory) and is not an extremely thin strip.
+    fun isSaneSize(width: Int, height: Int): Boolean {
+        if (width <= 0 || height <= 0) return false
+        if (width.toLong() * height > MAX_PIXELS) return false
+        val ratio = maxOf(width, height).toDouble() / minOf(width, height)
+        return ratio <= MAX_ASPECT_RATIO
     }
 }
