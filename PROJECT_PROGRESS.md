@@ -31,8 +31,8 @@
 | 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | done bed99f1 |
 | 04 | Day 2: ImageUtils unit tests (copy limit, cleanup, camera folder) | done e8190f8 |
 | 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json (+ review fixes for 02-05) | done f02319f |
-| 06 | Day 3: disease card safety filter + tests; pending-gallery-photo lifecycle fix | done (hash in next entry) |
-| 07 | Day 4: theme, button style, screen titles | pending |
+| 06 | Day 3: disease card safety filter + tests; pending-gallery-photo lifecycle fix | done 14206c2 |
+| 07 | Day 4: theme, button style, screen titles | done (hash in next entry) |
 | 08 | Day 4: abiFilters smaller APK, verify build | pending |
 | 09 | Day 5: big photo + EXIF rotation edge cases (reuse PhotoLoader) + tests | pending |
 | 10 | Day 5: bad file / broken JSON handling + tests | pending |
@@ -56,12 +56,15 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 05 | 2026-12-26 | disease list on DiseaseRepository; review fixes: gallery copy off main thread, unique names + cleanup, picker guard, inline empty message, 4 more tests (30 total) | f02319f | ok | testDebugUnitTest+assembleDebug OK; independent reviewer: CHANGES REQUESTED then APPROVE (open minor: result dropped if app backgrounded during slow copy) |
 
-| 06 | 2026-12-26 | DiseaseCards filter (6 tests, 36 total); gallery photo held until Home resumes; stale pending cleared on new launch | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (open minor: pending photo lost on process death) |
+| 06 | 2026-12-26 | DiseaseCards filter (6 tests, 36 total); gallery photo held until Home resumes; stale pending cleared on new launch | 14206c2 | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (open minor: pending photo lost on process death) |
 
-Next: CP07 theme, button style, screen titles. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 07 | 2026-12-26 | green theme, AgroButton style, per-screen titles; windowBackground dropped after review (would hide History cards) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer CHANGES REQUESTED then APPROVE |
+
+Next: CP08 abiFilters smaller APK. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
+
 
 
 

@@ -21,12 +21,13 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ResultActivity" android:screenOrientation="portrait" />
-        <activity android:name=".DiseaseListActivity" android:screenOrientation="portrait" />
-        <activity android:name=".DiseaseDetailActivity" android:screenOrientation="portrait" />
-        <activity android:name=".AboutActivity" android:screenOrientation="portrait" />
-        <activity android:name=".HistoryActivity" android:screenOrientation="portrait" />
-        <activity android:name=".HistoryDetailActivity" android:screenOrientation="portrait" />
+        <!-- android:label is the title shown in the top bar of each screen -->
+        <activity android:name=".ResultActivity" android:label="@string/result_title" android:screenOrientation="portrait" />
+        <activity android:name=".DiseaseListActivity" android:label="@string/disease_list_title" android:screenOrientation="portrait" />
+        <activity android:name=".DiseaseDetailActivity" android:label="@string/disease_list_title" android:screenOrientation="portrait" />
+        <activity android:name=".AboutActivity" android:label="@string/about_title" android:screenOrientation="portrait" />
+        <activity android:name=".HistoryActivity" android:label="@string/history_title" android:screenOrientation="portrait" />
+        <activity android:name=".HistoryDetailActivity" android:label="@string/history_title" android:screenOrientation="portrait" />
 
         <!-- Lets the camera app save its photo into our cache/camera folder (see res/xml/file_paths.xml) -->
         <provider
