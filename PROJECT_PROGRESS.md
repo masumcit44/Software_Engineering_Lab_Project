@@ -26,8 +26,8 @@
 ## Roadmap v2 (10 h target, 16 checkpoints, intervals ~30/40/50 min; a checkpoint with no real verified change is reported as skipped, never padded)
 | # | Milestone | Status |
 |---|---|---|
-| 01 | Audit + this progress file (docs only) | in progress |
-| 02 | Day 1 c2: real Home screen, keep History button | pending |
+| 01 | Audit + this progress file (docs only) | done a201dd5 |
+| 02 | Day 1 c2: real Home screen, keep History button | done (hash in next log entry) |
 | 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | pending |
 | 04 | Day 2: reuse PhotoLoader/ImageStore for saving/loading; unit tests | pending |
 | 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json | pending |
@@ -45,8 +45,14 @@
 
 Execution: in-session only. No background automation (not available / not approved).
 ## GitHub progress
-No pushes yet.
+| CP | Time | Milestone | Hash | Push | Tests |
+|---|---|---|---|---|---|
+| 01 | 2026-12-26 | audit doc | a201dd5 | ok to origin/tanjil74432/work | baseline testDebugUnitTest+assembleDebug OK |
+| 02 | 2026-12-26 | Home screen | (see git log) | ok | testDebugUnitTest+assembleDebug OK |
+
+Next: CP03 camera + gallery (Day 2).
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
+
 
