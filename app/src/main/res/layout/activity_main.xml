@@ -15,4 +15,16 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
+    <!-- F11: opens the Scan History screen (HistoryActivity) -->
+    <Button
+        android:id="@+id/btnHistory"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/rounded_button"
+        android:backgroundTint="@color/home_history"
+        android:text="@string/btn_history"
+        android:textColor="@color/home_history_text"
+        android:textSize="20sp" />
+
 </LinearLayout>

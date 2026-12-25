@@ -104,5 +104,12 @@ Check on the phone: scan `blast.jpg` → "saved" note appears; then App Inspecti
 
 **Checked on the laptop:** the app builds, the unit tests pass, and `db_check.py` runs the app's own history query and finds the newest scan first. The screens have not been run on a phone yet.
 
-## 7. Next step
-A "আগের স্ক্যান" button on the Home screen that opens `HistoryActivity`: `startActivity(Intent(this, HistoryActivity::class.java))`. Until then no screen opens the history.
+## 7. Opening the history from Home
+The Home screen has a "🕘 আগের স্ক্যান" button (`btnHistory` in `activity_main.xml`). In `MainActivity.kt` its click listener makes an `Intent` for `HistoryActivity` and calls `startActivity`. Back returns to Home.
+
+The rest of Home is still the temporary screen. When the real Home screen replaces it, keep `btnHistory` and its click listener.
+
+**How to change:** the button text is `btn_history` in `strings.xml`; its colours are `home_history` and `home_history_text` in `colors.xml`.
+
+## 8. Next step
+Taking or choosing a photo on Home (F1, F2). Until then no new scan can be made from the app, so the history shows "এখনো কোনো স্ক্যান নেই".

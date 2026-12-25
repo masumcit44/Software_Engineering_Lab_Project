@@ -7,6 +7,7 @@
     <string name="home_subtitle">ধানপাতার রোগ শনাক্ত করুন</string>
     <string name="btn_take_photo">📷 ছবি তুলুন</string>
     <string name="btn_upload_photo">🖼 গ্যালারি থেকে ছবি দিন</string>
+    <string name="btn_history">🕘 আগের স্ক্যান</string>
     <string name="btn_disease_info">📖 রোগের তথ্য</string>
     <string name="btn_about">ℹ️ অ্যাপ সম্পর্কে</string>
 

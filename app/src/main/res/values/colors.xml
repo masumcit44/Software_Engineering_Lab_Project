@@ -10,6 +10,9 @@
     <color name="agro_warning">#E65100</color>
     <!-- Normal text -->
     <color name="agro_text">#212121</color>
+    <!-- History button on the Home screen -->
+    <color name="home_history">#9ADB52</color>
+    <color name="home_history_text">#134318</color>
     <!-- Scan history screens -->
     <color name="history_clear">#9C27B0</color>
     <color name="history_delete">#C62828</color>
