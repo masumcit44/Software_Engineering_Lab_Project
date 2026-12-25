@@ -1,4 +1,4 @@
-﻿# PROJECT_PROGRESS
+# PROJECT_PROGRESS
 
 ## Project information
 - Project: AgroLeaf AI (Android, Kotlin, ONNX Runtime)
@@ -32,8 +32,8 @@
 | 04 | Day 2: ImageUtils unit tests (copy limit, cleanup, camera folder) | done e8190f8 |
 | 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json (+ review fixes for 02-05) | done f02319f |
 | 06 | Day 3: disease card safety filter + tests; pending-gallery-photo lifecycle fix | done 14206c2 |
-| 07 | Day 4: theme, button style, screen titles | done (hash in next entry) |
-| 08 | Day 4: abiFilters smaller APK, verify build | pending |
+| 07 | Day 4: theme, button style, screen titles | done 0691b30 |
+| 08 | Day 4: abiFilters smaller APK, verify build | done (hash in next entry) |
 | 09 | Day 5: big photo + EXIF rotation edge cases (reuse PhotoLoader) + tests | pending |
 | 10 | Day 5: bad file / broken JSON handling + tests | pending |
 | 11 | Lint run and fixes | pending |
@@ -58,9 +58,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 06 | 2026-12-26 | DiseaseCards filter (6 tests, 36 total); gallery photo held until Home resumes; stale pending cleared on new launch | 14206c2 | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (open minor: pending photo lost on process death) |
 
-| 07 | 2026-12-26 | green theme, AgroButton style, per-screen titles; windowBackground dropped after review (would hide History cards) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer CHANGES REQUESTED then APPROVE |
+| 07 | 2026-12-26 | green theme, AgroButton style, per-screen titles; windowBackground dropped after review (would hide History cards) | 0691b30 | ok | testDebugUnitTest+assembleDebug OK; reviewer CHANGES REQUESTED then APPROVE |
 
-Next: CP08 abiFilters smaller APK. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 08 | 2026-12-26 | abiFilters arm64-v8a+armeabi-v7a: debug APK 162.2 MB -> 77.5 MB (measured) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE (note: x86 emulators can no longer install it) |
+
+Next: CP09 big photo + EXIF edge cases. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.

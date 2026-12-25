@@ -16,6 +16,12 @@ android {
         targetSdk = 34       // 34 keeps the normal status bar (35+ forces edge-to-edge drawing)
         versionCode = 1
         versionName = "0.1"
+
+        // Keep only the phone CPU types (ARM). x86 libraries are for emulators and make the APK much bigger.
+        // Note: an x86 emulator image can no longer run this build; use a real phone or an ARM image.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     compileOptions {
