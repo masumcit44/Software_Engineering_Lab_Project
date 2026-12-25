@@ -38,8 +38,8 @@
 | 10 | Day 5: diseases.json validation tests (guards broken JSON); Disease List already survives DB errors | done 05039b2 |
 | 11 | Lint run + triage doc (0 errors, 60 warnings, none in own files actionable) | done 501ada5 |
 | 12 | Security review doc + allowBackup=false | done 7b5590a |
-| 13 | Day 6: version 1.0 (versionCode 2) | done (hash in next entry) |
-| 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release without approval) | pending |
+| 13 | Day 6: version 1.0 (versionCode 2) | done 64e61fa |
+| 14 | Day 6: docs/BUILD_AND_RELEASE.md (no GitHub Release made) | done (hash in next entry) |
 | 15 | Day 7: docs/TANJIL_VIVA_NOTES.md | pending |
 | 16 | Final audit, docs sync, full test + build | pending |
 
@@ -70,9 +70,11 @@ Execution: in-session only. No background automation (not available / not approv
 
 | 12 | 2026-12-26 | docs/SECURITY_REVIEW.md; allowBackup=false. Review found ONNX Runtime merges INTERNET + telemetry provider into the built app (open item) | 7b5590a | ok | testDebugUnitTest+assembleDebug OK; reviewer CHANGES REQUESTED (doc inaccuracies) then APPROVE; backup change not device-tested |
 
-| 13 | 2026-12-26 | versionCode 2 / versionName 1.0 (verified in merged manifest) | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
+| 13 | 2026-12-26 | versionCode 2 / versionName 1.0 (verified in merged manifest) | 64e61fa | ok | testDebugUnitTest+assembleDebug OK; reviewer APPROVE |
 
-Next: CP14 docs/BUILD_AND_RELEASE.md. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
+| 14 | 2026-12-26 | docs/BUILD_AND_RELEASE.md (facts checked against build output; checklist NOT run on a phone) | (see next entry) | ok | docs only; reviewer APPROVE (4 nits applied) |
+
+Next: CP15 viva notes. Known issue for Masum (not edited): ResultActivity.getById calls (lines ~64, ~93) are outside try/catch, so a corrupt diseases.json would crash the Result screen. Note: DiseaseDetailActivity is Nazim's stub; not edited.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
