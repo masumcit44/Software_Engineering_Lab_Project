@@ -27,8 +27,8 @@
 | # | Milestone | Status |
 |---|---|---|
 | 01 | Audit + this progress file (docs only) | done a201dd5 |
-| 02 | Day 1 c2: real Home screen, keep History button | done (hash in next log entry) |
-| 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | pending |
+| 02 | Day 1 c2: real Home screen, keep History button | done 9452506 |
+| 03 | Day 2: camera + gallery launchers, FileProvider, file_paths.xml | done (hash in next entry) |
 | 04 | Day 2: reuse PhotoLoader/ImageStore for saving/loading; unit tests | pending |
 | 05 | Day 3: disease list uses existing DiseaseRepository/diseases.json | pending |
 | 06 | Day 3: disease list tests + detail navigation | pending |
@@ -48,11 +48,14 @@ Execution: in-session only. No background automation (not available / not approv
 | CP | Time | Milestone | Hash | Push | Tests |
 |---|---|---|---|---|---|
 | 01 | 2026-12-26 | audit doc | a201dd5 | ok to origin/tanjil74432/work | baseline testDebugUnitTest+assembleDebug OK |
-| 02 | 2026-12-26 | Home screen | (see git log) | ok | testDebugUnitTest+assembleDebug OK |
+| 02 | 2026-12-26 | Home screen | 9452506 | ok | testDebugUnitTest+assembleDebug OK |
 
-Next: CP03 camera + gallery (Day 2).
+| 03 | 2026-12-26 | camera + gallery, FileProvider scoped to cache/camera, ImageUtils | (see next entry) | ok | testDebugUnitTest+assembleDebug OK; no on-device test yet |
+
+Next: CP04 unit tests for ImageUtils.
 
 ## Testing progress
 - Unit tests: pass (baseline). Lint: not run yet. Build: pass (baseline). Security review: not done yet.
+
 
 
