@@ -124,9 +124,9 @@ Unit tests: `app/src/test/java/com/eu/agroleaf/PhotoLoaderTest.kt`
 
 ## 8. From the photo to the result (whole flow)
 **Home (`MainActivity.kt`)**
-- "ছবি তুলুন" (F1): `ImageStore.newCameraFile()` makes an empty file in `cache/photos/`, and `FileProvider` gives the camera app permission to write the photo into it.
-- "গ্যালারি থেকে ছবি দিন" (F2): the gallery gives a `content://` address; `ImageStore.copyFromGallery()` copies the photo into a normal file.
-- `openResult(path)` then opens `ResultActivity` with the file path.
+- "ছবি তুলুন" (F1): `ImageUtils.cameraFile()` gives the file `cache/camera/camera.jpg`, and `FileProvider` gives the camera app permission to write the photo into it.
+- "গ্যালারি থেকে ছবি দিন" (F2): the gallery gives a `content://` address; `ImageUtils.copyFromUri()` copies the photo into a normal file on a background thread (at most 40 MB).
+- `openIfPhoto(path)` refuses unreadable, very large (over 100 MP) or very thin photos, then opens `ResultActivity` with the file path.
 
 **`ScanService.scan()`** (called on the background thread)
 1. Reads the photo. Unreadable or smaller than 100 px (`MIN_ACCEPTED_SIDE`) → "ask for another photo".

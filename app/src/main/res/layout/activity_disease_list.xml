@@ -2,7 +2,6 @@
 <!-- Disease information list (DiseaseListActivity): F12.
      Keep every android:id (the Kotlin code uses them). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -18,13 +17,29 @@
         android:textStyle="bold"
         android:layout_marginTop="12dp"
         android:textSize="24sp" />
-        <ListView
-            android:id="@+id/lvDiseases"
+
+    <!-- Shown only when there are no diseases to list (data missing) -->
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/msg_no_info"
+        android:textColor="@color/agro_text"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- The cards go in here (one item_disease.xml per disease) -->
+        <LinearLayout
+            android:id="@+id/listContainer"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:divider="@android:color/transparent"
-            android:dividerHeight="10dp"
-            tools:listitem="@layout/item_disease" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
 
 </LinearLayout>

@@ -1,43 +1,56 @@
 package com.eu.agroleaf
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import java.io.File
+import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
 
-// Home screen: F1 take a photo, F2 upload a photo, F11 history, F12 disease information.
-// After a photo is ready it opens ResultActivity with the photo's file path.
+// Home screen: take photo, upload photo, history (Masum's F11), disease info, about.
 class MainActivity : AppCompatActivity() {
 
-    private var cameraFile: File? = null
+    // A gallery photo that finished copying while Home was in the background
+    private var pendingPhoto: String? = null
 
-    // F1: the phone's camera app writes the photo into cameraFile
-    private val takePicture = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        val file = cameraFile
-        if (ok && file != null && file.length() > 0) openResult(file.absolutePath)
-        else Toast.makeText(this, getString(R.string.msg_no_photo), Toast.LENGTH_SHORT).show()
+    // Camera: the camera app saves a full photo into our file, then says true (saved) or false
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        if (saved) openIfPhoto(ImageUtils.cameraPhotoPath(this)) else showNoPhoto()
     }
 
-    // F2: the gallery gives a content:// address; copy it into a file first
-    private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri == null) return@registerForActivityResult      // user pressed Back
-        val file = ImageStore.copyFromGallery(this, uri)
-        if (file != null) openResult(file.absolutePath)
-        else Toast.makeText(this, getString(R.string.msg_bad_photo), Toast.LENGTH_SHORT).show()
+    // Gallery: gives us the chosen photo's address (Uri), or null if the user went back
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri == null) {
+            showNoPhoto()
+        } else {
+            // Copying a big or cloud photo can be slow: do it off the screen thread
+            Thread {
+                val path = ImageUtils.copyFromUri(
+                    applicationContext, uri, "gallery_${System.currentTimeMillis()}.jpg")
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    when {
+                        path == null -> showNoPhoto(R.string.msg_bad_photo)
+                        // Home is in the background (user pressed Home): open it when they come back
+                        !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) -> pendingPhoto = path
+                        else -> openIfPhoto(path)
+                    }
+                }
+            }.start()
+        }
     }
 
+    // Called when the screen opens: show the layout and connect the buttons
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        cameraFile = savedInstanceState?.getString(KEY_CAMERA_FILE)?.let { File(it) }
-        if (savedInstanceState == null) ImageStore.clearTemporary(this)
 
-        findViewById<Button>(R.id.btnTakePhoto).setOnClickListener { openCamera() }
-        findViewById<Button>(R.id.btnUploadPhoto).setOnClickListener { pickImage.launch("image/*") }
+        findViewById<Button>(R.id.btnTakePhoto).setOnClickListener { startCamera() }
+        findViewById<Button>(R.id.btnUploadPhoto).setOnClickListener { startGallery() }
+        // F11: open the Scan History screen
         findViewById<Button>(R.id.btnHistory).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -49,29 +62,48 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Keep the camera file name if the phone recreates this screen while the camera is open
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        cameraFile?.let { outState.putString(KEY_CAMERA_FILE, it.absolutePath) }
-    }
-
-    private fun openCamera() {
+    // Open the camera app. FileProvider makes a safe address (Uri) for our photo file.
+    private fun startCamera() {
+        pendingPhoto = null   // a newer choice replaces an older, unfinished one
+        val file = ImageUtils.cameraFile(this)
+        val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
         try {
-            val (file, uri) = ImageStore.newCameraFile(this)
-            cameraFile = file
-            takePicture.launch(uri)
-        } catch (e: Exception) {
-            Toast.makeText(this, getString(R.string.msg_no_camera), Toast.LENGTH_SHORT).show()
+            takePhoto.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            showNoPhoto(R.string.msg_no_camera)   // this phone has no camera app
         }
     }
 
-    private fun openResult(path: String) {
+    override fun onResume() {
+        super.onResume()
+        val path = pendingPhoto ?: return
+        pendingPhoto = null
+        openIfPhoto(path)
+    }
+
+    // Open the gallery picker (some phones have none: show a message instead of crashing)
+    private fun startGallery() {
+        pendingPhoto = null
+        try {
+            pickPhoto.launch("image/*")
+        } catch (e: ActivityNotFoundException) {
+            showNoPhoto()
+        }
+    }
+
+    // Open the Result screen only if the file really is a readable photo
+    private fun openIfPhoto(path: String) {
+        if (!ImageUtils.isReadablePhoto(path)) {
+            showNoPhoto(R.string.msg_bad_photo)
+            return
+        }
         val intent = Intent(this, ResultActivity::class.java)
         intent.putExtra(ResultActivity.EXTRA_IMAGE_PATH, path)
         startActivity(intent)
     }
 
-    companion object {
-        private const val KEY_CAMERA_FILE = "camera_file"
+    // Message when no photo came back (cancelled, no camera, or not a photo)
+    private fun showNoPhoto(message: Int = R.string.msg_no_photo) {
+        Toast.makeText(this, getString(message), Toast.LENGTH_SHORT).show()
     }
 }
