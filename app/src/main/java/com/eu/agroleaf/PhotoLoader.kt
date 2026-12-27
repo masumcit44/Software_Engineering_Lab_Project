@@ -46,6 +46,12 @@ object PhotoLoader {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
     }
 
+    // Smallest photo we accept: below this a leaf cannot be seen (activity diagram 3.1, "image valid?")
+    const val MIN_ACCEPTED_SIDE = 100
+
+    // Is the photo big enough to check?
+    fun isBigEnough(width: Int, height: Int): Boolean = minOf(width, height) >= MIN_ACCEPTED_SIDE
+
     // How much to shrink while reading: 1 = full size, 2 = half, 4 = a quarter ...
     // Android only shrinks well by powers of 2, so keep doubling while the
     // shorter side would still be at least minSide.

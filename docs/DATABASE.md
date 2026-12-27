@@ -56,7 +56,7 @@ Foreign key OK: a scan with an unknown disease is refused. **Database check pass
 | See the real database on the phone | Android Studio → **View → Tool Windows → App Inspection → Database Inspector** | open `agroleaf.db` while the app runs |
 
 ## 5. Saving scan results (F10)
-After the model answers, `ResultActivity.saveResult()` runs on the same background thread:
+After the model answers, `ScanService.scan()` saves the result on the same background thread:
 
 1. `ResultText.shouldSave(prediction)`: only `DISEASE` results are saved (this includes "healthy"). **"Not Sure" and "Not Rice" are never saved**, so every saved scan has a disease (proposal 4.3).
 2. The disease must exist in the `disease` table (otherwise the foreign key would refuse it anyway).
@@ -107,9 +107,4 @@ Check on the phone: scan `blast.jpg` → "saved" note appears; then App Inspecti
 ## 7. Opening the history from Home
 The Home screen has a "🕘 আগের স্ক্যান" button (`btnHistory` in `activity_main.xml`). In `MainActivity.kt` its click listener makes an `Intent` for `HistoryActivity` and calls `startActivity`. Back returns to Home.
 
-The rest of Home is still the temporary screen. When the real Home screen replaces it, keep `btnHistory` and its click listener.
-
 **How to change:** the button text is `btn_history` in `strings.xml`; its colours are `home_history` and `home_history_text` in `colors.xml`.
-
-## 8. Next step
-Taking or choosing a photo on Home (F1, F2). Until then no new scan can be made from the app, so the history shows "এখনো কোনো স্ক্যান নেই".

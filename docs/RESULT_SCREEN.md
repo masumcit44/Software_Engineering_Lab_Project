@@ -1,19 +1,19 @@
 # Result screen — AgroLeaf AI
 
 **Owner:** Md. Masum Akondha
-**Files:** `ResultActivity.kt` · `activity_result.xml` · `PhotoLoader.kt` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
+**Files:** `ResultActivity.kt` · `ScanService.kt` · `activity_result.xml` · `PhotoLoader.kt` · uses `LeafClassifier.kt`, `ModelConfig.kt` and Nazim's `strings.xml` / `colors.xml`
 **Features:** F3 Detect · F4 Bangla name · F5 Confidence % · F6 Not Sure / Not Rice · F7 Symptoms · F8 Prevention · F9 Bangla text
 **Disease text:** from the SQLite database (`DiseaseRepository`, see `docs/DATABASE.md`), which is filled from Nazim's `app/src/main/assets/diseases.json`
 
 ---
 
 ## 1. How the screen works now (step by step)
-1. **Home** (Tanjil) saves the photo and opens this screen with the photo path in `EXTRA_IMAGE_PATH`.
-2. `onCreate` reads the photo with `PhotoLoader.load(path)` (section 7). No photo → Toast `msg_no_photo` → `finish()`.
-3. The photo is shown in `imgLeaf`; `tvStatus` shows "ছবি পরীক্ষা করা হচ্ছে…" (`msg_checking`, set in the layout).
-4. `runModel()` starts a **background `Thread`** (the model takes a moment; the screen must not freeze), creates `LeafClassifier`, calls `predict(bitmap)`, closes the classifier, then `runOnUiThread { ... }` goes back to the screen thread.
-5. `if (!isFinishing)`: if the user already pressed Back, do nothing (no crash).
-6. `showPrediction()` uses `when (prediction.type)`:
+1. **Home** (`MainActivity.kt`) saves the photo and opens this screen with the photo path in `EXTRA_IMAGE_PATH`.
+2. `onCreate` reads the path. No path → Toast `msg_no_photo` → `finish()`.
+3. `progress` turns and `tvStatus` shows "ছবি পরীক্ষা করা হচ্ছে…" (`msg_checking`, set in the layout).
+4. `runScan()` starts a **background `Thread`** (the model takes a moment; the screen must not freeze) and calls `ScanService.scan(path, save)` (section 8), then `runOnUiThread { ... }` goes back to the screen thread.
+5. `if (!isFinishing && !isDestroyed)`: if the user already pressed Back, do nothing (no crash).
+6. `show(outcome)` puts the photo in `imgLeaf`, shows `msg_model_error` or `msg_bad_photo` if something went wrong, and otherwise uses `when (prediction.type)`:
 
    | Type | What the user sees | Function |
    |---|---|---|
@@ -22,7 +22,7 @@
    | `DISEASE` | Bangla name + English name, "নিশ্চয়তা: 98%", symptoms and prevention | `showDisease()` |
 
 7. `showDisease()` hides `tvStatus` (`View.GONE`), then:
-   - `DiseaseRepository(this).getById(classId)` reads the disease row with its symptoms, causes and prevention from the SQLite database (`docs/DATABASE.md`).
+   - `outcome.disease` was already read by `ScanService` with `DiseaseRepository.getById(classId)`: the disease row with its symptoms, causes and prevention from the SQLite database (`docs/DATABASE.md`).
    - `tvDiseaseName` shows "ব্লাস্ট রোগ\n(Rice Blast)"-style text; `tvConfidence` shows the %: `(prediction.confidence * 100).roundToInt()` turns `0.873` into `87`.
    - `bulletList()` uses a `StringBuilder` to turn each list into lines starting with "• ", fills `tvSymptoms` and `tvPrevention`, and makes `groupDetails` visible.
    - If the id is not in the database, `getById` returns `null`, so the screen still shows the class id and %, and never crashes.
@@ -54,7 +54,7 @@
 ## 4. How to change (teacher requests)
 | Request | Where | Edit |
 |---|---|---|
-| Show % with one decimal (87.3%) | `ResultActivity.showDisease` | `val percent = "%.1f".format(prediction.confidence * 100)` |
+| Show % with one decimal (87.3%) | `ResultActivity.showDisease` | `"%.1f".format(prediction.confidence * 100)` instead of `ResultText.percent(...)` |
 | Hide the photo | `activity_result.xml` | `android:visibility="gone"` on `imgLeaf` |
 | Make the photo bigger | `activity_result.xml` | `android:layout_height="320dp"` on `imgLeaf` |
 | Change the "Not Sure" limit (57% → 70%) | `ModelConfig.kt` | `NOT_SURE_THRESHOLD = 0.70f` |
@@ -73,8 +73,6 @@
 | Airplane mode on | works the same (the model is on the phone) |
 | Press Back while "checking…" | no crash (`isFinishing` check) |
 | Laptop check: `python model_tools/check_model.py` | same class and about the same % as the phone |
-
-> The photo buttons on Home come from Tanjil's camera/gallery work. Until that is pushed, the screen can be opened for testing by temporarily starting `ResultActivity` with a photo path (do not commit that change).
 
 ## 6. Automatic tests of the decision rule (unit tests)
 **File:** `app/src/test/java/com/eu/agroleaf/DecisionRuleTest.kt` (JUnit 4.13.2, `testImplementation` in `app/build.gradle.kts`).
@@ -123,3 +121,17 @@ Unit tests: `app/src/test/java/com/eu/agroleaf/PhotoLoaderTest.kt`
 | Show the photo exactly as saved (no turning) | `PhotoLoader.load` | remove step 3 |
 
 **Phone check (Day 5):** take a photo with the phone held sideways → it must appear upright on the Result screen.
+
+## 8. From the photo to the result (whole flow)
+**Home (`MainActivity.kt`)**
+- "ছবি তুলুন" (F1): `ImageStore.newCameraFile()` makes an empty file in `cache/photos/`, and `FileProvider` gives the camera app permission to write the photo into it.
+- "গ্যালারি থেকে ছবি দিন" (F2): the gallery gives a `content://` address; `ImageStore.copyFromGallery()` copies the photo into a normal file.
+- `openResult(path)` then opens `ResultActivity` with the file path.
+
+**`ScanService.scan()`** (called on the background thread)
+1. Reads the photo. Unreadable or smaller than 100 px (`MIN_ACCEPTED_SIDE`) → "ask for another photo".
+2. Runs the model and the decision rule.
+3. Reads the disease text from the database.
+4. Saves only clear results. If saving fails, the result is still shown.
+
+**Disease information (F12):** `DiseaseListActivity` lists every disease from the database; tapping one opens `DiseaseDetailActivity` with its description, symptoms, causes and prevention.

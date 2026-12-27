@@ -5,7 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-// Unit tests for ResultText (what is shown and what is saved).
+// Unit tests for ResultText (what is shown and what is saved) and the photo size check.
 class ResultTextTest {
 
     @Test
@@ -42,5 +42,13 @@ class ResultTextTest {
         val unclear = decide(floatArrayOf(0.3f, 0.3f, 0.2f, 0.1f, 0f, 0f, 0.1f))
         assertTrue(ResultText.shouldSave(clear))
         assertFalse(ResultText.shouldSave(unclear))
+    }
+
+    @Test
+    fun tinyPhotos_areRejected() {
+        assertFalse(PhotoLoader.isBigEnough(50, 400))
+        assertFalse(PhotoLoader.isBigEnough(99, 99))
+        assertTrue(PhotoLoader.isBigEnough(100, 100))
+        assertTrue(PhotoLoader.isBigEnough(4000, 3000))
     }
 }

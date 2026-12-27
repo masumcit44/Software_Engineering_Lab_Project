@@ -1,30 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One card in the Disease List: Bangla name (big) and English name (small).
-     Tanjil's DiseaseListActivity makes one of these for each disease and fills tvNameBn / tvNameEn. -->
+<!-- One row in the disease list (DiseaseListActivity). Keep the ids. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="12dp"
+    android:background="@drawable/rounded_button"
+    android:backgroundTint="#CDDC39"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@color/white">
+    android:padding="16dp">
 
-    <!-- Bangla name, e.g. "ব্লাস্ট রোগ" -->
     <TextView
         android:id="@+id/tvNameBn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textColor="#333333"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:textColor="@color/agro_green_dark" />
+        tools:text="ব্লাস্ট রোগ" />
 
-    <!-- English name, e.g. "Rice Blast" -->
     <TextView
         android:id="@+id/tvNameEn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textSize="15sp"
-        android:textColor="@color/agro_text" />
-
+        android:layout_marginTop="6dp"
+        android:textColor="@color/black"
+        android:textSize="18sp"
+        tools:text="Rice Blast" />
 </LinearLayout>

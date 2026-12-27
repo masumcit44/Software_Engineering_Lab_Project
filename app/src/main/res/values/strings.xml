@@ -27,7 +27,14 @@
     <string name="msg_saved">✔ ফলাফল আগের স্ক্যানে সংরক্ষিত হয়েছে</string>
     <string name="btn_scan_again">🔄 আবার স্ক্যান করুন</string>
 
+    <string name="msg_not_saved">এই ফলাফল সংরক্ষণ করা হয়নি</string>
+    <string name="msg_bad_photo">ছবিটি পড়া যাচ্ছে না বা খুব ছোট। অন্য ছবি দিন।</string>
+    <string name="msg_model_error">মডেল চালানো যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="msg_no_camera">ক্যামেরা খোলা যায়নি</string>
+
     <!-- Disease information screens -->
+    <string name="label_causes">কারণ</string>
+    <string name="label_severity">তীব্রতা</string>
     <string name="disease_list_title">রোগের তথ্য</string>
     <string name="label_summary">সংক্ষেপে</string>
     <string name="msg_no_info">তথ্য পাওয়া যায়নি</string>

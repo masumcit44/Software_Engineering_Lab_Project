@@ -1,30 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TEMPORARY Home layout for commit 1. The real Home screen replaces it in commit 2. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Home screen (MainActivity): F1 take photo, F2 upload photo, F11 history, F12 disease info.
+     Keep every android:id (the Kotlin code uses them). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
-    <!-- Shows the app name from strings.xml -->
-    <TextView
-        android:id="@+id/tvTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/app_name"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <!-- F11: opens the Scan History screen (HistoryActivity) -->
-    <Button
-        android:id="@+id/btnHistory"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/rounded_button"
-        android:backgroundTint="@color/home_history"
-        android:text="@string/btn_history"
-        android:textColor="@color/home_history_text"
-        android:textSize="20sp" />
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:paddingTop="8dp"
+            android:text="@string/app_name"
+            android:textColor="#2E7D32"
+            android:textSize="30sp"
+            android:textStyle="bold" />
 
-</LinearLayout>
+        <TextView
+            android:id="@+id/tvSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
+            android:paddingTop="8dp"
+            android:text="@string/home_subtitle"
+            android:textColor="#040404"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnTakePhoto"
+            android:background="@drawable/rounded_button"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#2E7D32"
+            android:text="@string/btn_take_photo"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnUploadPhoto"
+            android:background="@drawable/rounded_button"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#BDDAEF"
+            android:text="@string/btn_upload_photo"
+            android:textColor="#28424E"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnHistory"
+            android:background="@drawable/rounded_button"
+
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="@color/home_history"
+            android:text="@string/btn_history"
+            android:textColor="@color/home_history_text"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnDiseaseInfo"
+            android:background="@drawable/rounded_button"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#AE6BBD"
+            android:text="@string/btn_disease_info"
+            android:textColor="#000000"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnAbout"
+            android:background="@drawable/rounded_button"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#F1F8E9"
+            android:text="@string/btn_about"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+</ScrollView>
