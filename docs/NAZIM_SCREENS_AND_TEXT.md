@@ -46,7 +46,7 @@
 - Comes from our CoU AI Hackathon project. Sources: BRRI, DAE, IRRI (listed inside each entry under `sources`). **No chemical doses.**
 - A list of 8 entries: the 6 model classes (`healthy, blast, brown_spot, leaf_smut, tungro, sheath_blight`) plus `not_rice` and `not_sure` (message text only; the Disease List skips them).
 - **The `id` values must be exactly the model class ids** in Masum's `ModelConfig.CLASSES`.
-- Fields the app uses (read by Tanjil's `DiseaseInfo.kt`):
+- Fields the app uses (`AgroDatabase.kt` copies them into SQLite when the app first runs):
 
 | Field | Example |
 |---|---|
@@ -65,5 +65,23 @@
 | Check the file is still valid | `python -m json.tool app/src/main/assets/diseases.json` (no error = valid), or look for red marks in VS Code / Android Studio |
 
 ## 5. List card (`item_disease.xml`)
-One white card per disease in Tanjil's Disease List: `tvNameBn` (20sp, bold, dark green) and `tvNameEn` (15sp). Tanjil's code makes one card per disease in a `for` loop and fills these two ids.
-**How to change:** card colour → `android:background`; space between cards → `layout_marginTop`; text sizes → `textSize`.
+One rounded card per disease in Tanjil's Disease List: `tvNameBn` (20sp, bold) and `tvNameEn` (18sp). Tanjil's code makes one card per disease in a `for` loop and fills these two ids.
+**How to change:** card colour → `android:backgroundTint`; space between cards → `layout_marginBottom`; text sizes → `textSize`.
+
+## 6. Disease Detail screen (`DiseaseDetailActivity` + `activity_disease_detail.xml`)
+**How it works**
+1. Tanjil's Disease List opens it with an `Intent` and `putExtra(DiseaseDetailActivity.EXTRA_DISEASE_ID, "blast")`.
+2. `onCreate` reads the id: `intent.getStringExtra(EXTRA_DISEASE_ID)`.
+3. `DiseaseRepository(this).getById(id)` (Masum's code) reads that disease from the database.
+4. No disease found → Toast `msg_no_info` → `finish()` (back to the list).
+5. Otherwise each `TextView` gets its text; symptoms, causes and prevention go through `ResultText.bulletList()`, which adds "• " in front of each line using a `StringBuilder`.
+
+**Why `companion object`?** `EXTRA_DISEASE_ID` belongs to the class, not to one screen, so the list can use `DiseaseDetailActivity.EXTRA_DISEASE_ID` without opening the screen first.
+
+**How to change**
+| Request | Edit |
+|---|---|
+| Hide the English name | `activity_disease_detail.xml`: `android:visibility="gone"` on `tvNameEn` |
+| Use "-" instead of "•" | `ResultText.bulletList`: `append("- ")` |
+| Bigger symptoms text | `textSize` on `tvSymptoms` |
+| Change a card's colour | `android:backgroundTint` on that card's `LinearLayout` |
