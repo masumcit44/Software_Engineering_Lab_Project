@@ -8,7 +8,7 @@ AgroLeaf AI is an Android app for rice farmers in Bangladesh. Take or upload a p
 | Member | ID | Role |
 |---|---|---|
 | Md. Masum Akondha | 241400049 | AI/ML developer + Android developer (model, classifier, result screen) |
-| Tanjil Alam Shaiket | 24140038 | Android developer (project setup, home, camera/gallery, disease list, theme) |
+| Tanjil Alam Shaiket | 241400038 | Android developer (project setup, home, camera/gallery, disease list, theme) |
 | Md. Nazim Uddin | 241400056 | Android developer, UI (about and disease detail screens, app text and colours, disease content, testing) |
 
 ## Features

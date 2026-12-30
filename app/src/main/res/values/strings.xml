@@ -56,6 +56,6 @@
     <string name="about_title">অ্যাপ সম্পর্কে</string>
     <string name="about_app">AgroLeaf AI ধানপাতার ছবি দেখে সম্ভাব্য রোগ শনাক্ত করে এবং সহজ বাংলায় লক্ষণ ও করণীয় দেখায়। ইন্টারনেট ছাড়াই কাজ করে।</string>
     <string name="about_model">AI মডেল: আমাদের নিজেদের বানানো (scratch থেকে train করা) মডেল, CoU AI Hackathon-এ তৈরি। ৬ ধরনের ধানপাতা চেনে।</string>
-    <string name="about_team">টিম: Md. Masum Akondha (241400049) · Md. Nazim Uddin (241400056) · Tanjil Alam Shaiket (24140038)\nSoftware Engineering Lab, Eastern University</string>
+    <string name="about_team">টিম: Md. Masum Akondha (241400049) · Md. Nazim Uddin (241400056) · Tanjil Alam Shaiket (241400038)\nSoftware Engineering Lab, Eastern University</string>
     <string name="about_disclaimer">সতর্কতা: এটি একটি সহায়ক টুল। নিশ্চিত হতে কৃষি কর্মকর্তার পরামর্শ নিন।</string>
 </resources>
